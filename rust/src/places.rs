@@ -143,6 +143,11 @@ impl LocalAreas {
         Ok(LocalAreas { areas })
     }
 
+    /// The distinct area names.
+    pub fn names(&self) -> BTreeSet<&str> {
+        self.areas.iter().map(|(n, _)| n.as_str()).collect()
+    }
+
     pub fn find(&self, lon: f64, lat: f64) -> Option<&str> {
         for (name, rings) in &self.areas {
             let inside = in_ring(lon, lat, &rings[0]) && !rings[1..].iter().any(|h| in_ring(lon, lat, h));

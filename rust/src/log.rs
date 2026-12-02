@@ -42,7 +42,31 @@ fn rollover(s: &mut FileSink) {
     }
 }
 
+thread_local! {
+    static CAPTURE: std::cell::RefCell<Option<Vec<String>>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Run `f` and return what it logged on this thread, as `LEVEL:message`
+/// lines (the form of unittest's assertLogs).
+pub fn capture<R>(f: impl FnOnce() -> R) -> (R, Vec<String>) {
+    CAPTURE.with(|c| *c.borrow_mut() = Some(Vec::new()));
+    let r = f();
+    let lines = CAPTURE.with(|c| c.borrow_mut().take().unwrap_or_default());
+    (r, lines)
+}
+
 pub fn emit(level: &str, msg: &str) {
+    let captured = CAPTURE.with(|c| {
+        if let Some(v) = c.borrow_mut().as_mut() {
+            v.push(format!("{level}:scrape:{msg}"));
+            true
+        } else {
+            false
+        }
+    });
+    if captured {
+        return;
+    }
     let now = chrono::Local::now();
     let line = format!("{},{:03} {level} {msg}\n", now.format("%Y-%m-%d %H:%M:%S"), now.timestamp_subsec_millis());
     let _ = std::io::stderr().write_all(line.as_bytes());
