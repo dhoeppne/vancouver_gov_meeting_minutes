@@ -1,0 +1,128 @@
+# Deploying the Rust scraper on Hyperion
+
+The Rust scraper (`rust/`) replaces `scripts/scrape.py` and its systemd
+timer. It runs as an Arcane compose project with its own daily schedule.
+It writes the same archive, byte for byte; `rust/parity/` holds the proof.
+
+| File | What it is |
+|---|---|
+| `compose.yaml` | The live project: one `scraper` service. |
+| `.env.example` | Every setting of the live project. |
+| `shadow/compose.yaml` | The shadow project: `scraper` on a copy, plus `report`. |
+| `shadow/.env.example` | Every setting of the shadow project. |
+
+## How the service runs
+
+- `vancouver-scrape --schedule` stays up. Each day at `SCRAPE_AT_UTC` it runs
+  one scrape in a fresh child process, like the old oneshot unit.
+- A slot missed while the container was down runs at start-up
+  (`SCRAPE_CATCH_UP`), like the timer's `Persistent=true`.
+- A run is killed after `SCRAPE_TIMEOUT_HOURS`, like `TimeoutStartSec=3600`.
+- Each run writes `last_run.json` in `SCRAPER_STATE_DIR`: start, end, exit
+  code, the result per body and the summary line.
+- The healthcheck fails when the last run exited non-zero, or started more
+  than `HEALTH_MAX_AGE_HOURS` ago. Before the first run it passes for that
+  long after start-up. A run still in progress counts as healthy.
+- A run lock in the state dir stops a manual run from overlapping the
+  scheduled one; the second run logs "in progress" and exits 0.
+- The container runs as `SCRAPER_UID:SCRAPER_GID` (1000:1000), so files keep
+  today's owner. The archive and logs are mounted at their host paths.
+- A missing host path fails the start (`create_host_path: false`), so an
+  unmounted share never fills the local disk.
+- Times are UTC in the container, as on the host today.
+
+Run commands from the Arcane project directory.
+
+| Task | Command |
+|---|---|
+| Run now | `docker compose run --rm scraper --once` |
+| Dry run | `docker compose run --rm scraper --once --dry-run` |
+| One body | `docker compose run --rm scraper --once --body parkboard` |
+| Last run | `cat "$SCRAPER_STATE_DIR/last_run.json"` |
+| Health | `docker inspect --format '{{.State.Health.Status}}' <container>` |
+| Log | `tail -f "$VANCOUVER_LOG_DIR/scrape.log"`, or the container log |
+
+## 1. Build the image
+
+Hyperion has Docker but no Rust. Build on the host from a checkout:
+
+```bash
+cd /home/david/tasks/vancouver_gov_meeting_minutes   # after the PR is merged and pulled
+rust/build.sh            # prints "built vancouver-scrape:<commit>"
+```
+
+Put that tag in `SCRAPER_IMAGE`. There are no secrets to generate.
+
+## 2. Shadow project
+
+The shadow scrapes a private copy at the same time as the live Python run.
+`report` diffs the two each day at `REPORT_AT_UTC`.
+
+1. Seed the copy right after a live run (after 09:40 UTC):
+
+   ```bash
+   mkdir -p /home/david/scraper-shadow/{archive,logs,state,reports}
+   rsync -a --exclude=/briefs/ --exclude='/_backup-*' --exclude='/*/reports/' \
+       /mnt/hyperion_share_fast/vancouver_meeting_reports/ /home/david/scraper-shadow/archive/
+   ```
+
+2. In Arcane: Create Project `vancouver-scrape-shadow`, paste
+   `shadow/compose.yaml`, fill `.env` from `shadow/.env.example`:
+
+   | Key | Value on Hyperion |
+   |---|---|
+   | `SCRAPER_IMAGE` | the tag from step 1 |
+   | `VANCOUVER_DATA_DIR` | `/home/david/scraper-shadow/archive` |
+   | `VANCOUVER_LOG_DIR` | `/home/david/scraper-shadow/logs` |
+   | `SCRAPER_STATE_DIR` | `/home/david/scraper-shadow/state` |
+   | `LIVE_DATA_DIR` | `/mnt/hyperion_share_fast/vancouver_meeting_reports` |
+   | `REPORT_DIR` | `/home/david/scraper-shadow/reports` |
+   | `PARITY_SCRIPTS_DIR` | `/home/david/tasks/vancouver_gov_meeting_minutes/rust/parity` |
+
+3. Deploy. Both services turn healthy within a minute.
+4. Each morning read `/home/david/scraper-shadow/reports/<date>.txt`. A clean
+   day ends with `0 difference(s)`. A file only one side fetched is a site
+   that changed between the two requests; it should be gone the next day.
+
+## 3. Cutover
+
+After seven clean reports in a row:
+
+```bash
+systemctl --user disable --now vancouver-scrape.timer
+systemctl --user is-active vancouver-scrape.service    # expect inactive
+```
+
+Then point the project at the live archive. In Arcane, on
+`vancouver-scrape-shadow`: stop it, delete it, and Create Project
+`vancouver-scrape` from `compose.yaml` with this `.env`:
+
+| Key | Value on Hyperion |
+|---|---|
+| `VANCOUVER_DATA_DIR` | `/mnt/hyperion_share_fast/vancouver_meeting_reports` |
+| `VANCOUVER_LOG_DIR` | `/home/david/vancouver_scraper/logs` |
+| `SCRAPER_STATE_DIR` | `/srv/agents/state/vancouver-scrape` (create it, owned by 1000) |
+
+Deploy, then run one scrape by hand and check it:
+
+```bash
+docker compose run --rm scraper --once
+cat /srv/agents/state/vancouver-scrape/last_run.json   # exit_code 0
+```
+
+## 4. Rollback
+
+```bash
+# In Arcane: stop the vancouver-scrape project.
+systemctl --user enable --now vancouver-scrape.timer
+systemctl --user list-timers vancouver-scrape.timer    # next run listed
+```
+
+The archive format did not change, so the Python scraper resumes from what
+the Rust one wrote.
+
+## 5. Upgrade
+
+Pull, `rust/build.sh`, set the new tag in `SCRAPER_IMAGE`, redeploy. Run the
+parity harness (`rust/parity/run.sh all`) first when a change touches text
+extraction, HTML parsing or the manifest.

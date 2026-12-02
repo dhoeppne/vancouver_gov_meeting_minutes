@@ -2,7 +2,7 @@
 
     python diff_trees.py SNAP PY RS [--json OUT]
 
-SNAP is the snapshot both runs started from. Each difference between PY
+SNAP is the snapshot both runs started from, or "-" for none. Each difference between PY
 and RS is listed with what each run did to that path relative to SNAP,
 so a file one run fetched and the other did not stands out from a file
 both fetched but wrote differently.
@@ -21,11 +21,18 @@ import sys
 from pathlib import Path
 
 IGNORED_SUFFIXES = (".part", ".tmp")
+#: Top-level entries that the agents own, not the scraper.
+NOT_SCRAPER = ("briefs", "_backup-")
 
 
 def files(root: Path) -> dict[str, str]:
-    out = {}
-    for dirpath, _, names in os.walk(root):
+    out: dict[str, str] = {}
+    for dirpath, dirs, names in os.walk(root):
+        rel_dir = Path(dirpath).relative_to(root)
+        if rel_dir == Path("."):
+            dirs[:] = [d for d in dirs if not d.startswith(NOT_SCRAPER)]
+        elif len(rel_dir.parts) == 1:
+            dirs[:] = [d for d in dirs if d != "reports"]
         for n in names:
             p = Path(dirpath) / n
             rel = str(p.relative_to(root))
@@ -86,7 +93,8 @@ def without_last_run(path: Path) -> tuple[str, dict]:
 def main() -> int:
     snap_root, py_root, rs_root = (Path(a) for a in sys.argv[1:4])
     out_json = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
-    snap, py, rs = files(snap_root), files(py_root), files(rs_root)
+    snap = {} if str(snap_root) == "-" else files(snap_root)
+    py, rs = files(py_root), files(rs_root)
 
     report: dict = {"counts": {}, "differences": []}
     for rel in sorted(set(py) | set(rs)):

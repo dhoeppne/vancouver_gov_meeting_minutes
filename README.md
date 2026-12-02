@@ -74,6 +74,34 @@ The result is `meetings/<key>/places.json`, keyed by the address as the agenda w
 
 `local_area` is `null` when no address point was found. Lookups are cached in `places_cache.json`; a miss is retried after 30 days. A run makes at most 150 lookups in 5 minutes. It stops after 3 failures in a row. Any failure only logs, so the scrape never waits on it. To refresh the boundaries, download the GeoJSON export of `local-area-boundary` and keep only `name` and the geometry.
 
+## Rust port
+
+`rust/` is a line-for-line Rust port of `scrape.py` and `places.py`. It
+writes the same archive, byte for byte, and keeps every flag. It runs as an
+Arcane compose project with its own daily schedule; see
+[`deploy/README.md`](deploy/README.md) for the shadow run, the cutover and
+the rollback. The Python scraper stays the production one until cutover.
+
+| Part | Where | Ported from |
+|---|---|---|
+| PDF text | `rust/src/pdftext/` | pdfminer.six 20251230 + pdfplumber 0.11.9 `extract_text(x_tolerance=1.5)` |
+| HTML | `rust/src/html/` | Python 3.14 `html.parser` + BeautifulSoup 4.15 |
+| HTTP | `rust/src/http.rs` | curl_cffi Chrome impersonation, via wreq |
+| Bodies | `rust/src/scrape.rs` | `scripts/scrape.py` |
+| Places | `rust/src/places.rs` | `scripts/places.py` |
+
+```bash
+cd rust
+cargo test --release                       # unit, ported and saved-page tests
+cargo run --release -- --dry-run --body parkboard
+./build.sh                                 # the Docker image, vancouver-scrape:<commit>
+```
+
+Every constant of the Python scraper is a default that a `VANCOUVER_*`
+variable can override; `deploy/.env.example` lists them.
+`rust/parity/run.sh` runs both scrapers side by side on two copies of the
+archive and diffs the results.
+
 ## Server setup (fresh Ubuntu)
 
 Tested on Ubuntu 22.04/24.04 LTS. Run as the non-root user that will own the
