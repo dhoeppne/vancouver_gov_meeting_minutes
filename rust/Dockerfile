@@ -19,6 +19,14 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     cargo build --release --locked --bin vancouver-scrape \
     && cp target/release/vancouver-scrape /vancouver-scrape
 
+# Parity tools (rust/parity/run.sh): the standalone PDF text extractor.
+# Built only with --target tools; the runtime image below does not carry it.
+FROM build AS tools
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/src/rust/target \
+    cargo build --release --locked --bin pdftext \
+    && cp target/release/pdftext /usr/local/bin/pdftext
+
 # Runtime: glibc, libstdc++ and nothing else. No shell, no bash, so the
 # legacy ~/vancouver_scraper/.env loader is a no-op; compose sets the env.
 FROM gcr.io/distroless/cc-debian13:nonroot@sha256:29ee70762214fe8190cea04ef1c0a84a8365879e047ce8f911ae5a5ab2355fa2
