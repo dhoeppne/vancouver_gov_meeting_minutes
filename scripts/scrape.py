@@ -95,6 +95,9 @@ COUNCIL_BYLAW_URLS = [
     "https://bylaws.vancouver.ca/{n}.pdf",
 ]
 BYLAW_NUM_RE = re.compile(r"[Bb]y-?law\s+No\.?\s*(\d{3,5})")
+# Documents an agenda page links that are not agenda attachments: the agenda
+# PDF itself (<type><date>ag.pdf) and minutes (<type><date>min.pdf).
+COUNCIL_SKIP_DOC_RE = re.compile(r"^[a-z]{3,5}\d{8}(?:ag|min)\.pdf$")
 
 PARKBOARD_BASE = "https://parkboardmeetings.vancouver.ca"
 PARK_CONSOLIDATED_BYLAWS = (
@@ -505,8 +508,14 @@ def council_download_docs(fetcher, body_dir, key, m, today, counters):
     mdir.mkdir(parents=True, exist_ok=True)
 
     # Agenda: HTML (best source for bylaw links) + PDF + extracted text.
+    # The clerk revises the agenda of an upcoming meeting: items and reports
+    # are added up to the day before. Until the meeting is over, fetch the
+    # page every run and replace the agenda when its text changes.
     htm_path = mdir / "agenda.htm"
-    if not htm_path.exists():
+    pdf_path = mdir / "agenda.pdf"
+    txt_path = mdir / "agenda.txt"
+    upcoming = dt.date.fromisoformat(m["date"]) >= today
+    if upcoming or not htm_path.exists():
         try:
             resp = fetcher.get(
                 f"{COUNCIL_BASE}/{dstr}/{code}{dstr}ag.htm", allow_404=True
@@ -515,15 +524,13 @@ def council_download_docs(fetcher, body_dir, key, m, today, counters):
             log.warning("agenda fetch failed for %s: %s", key, exc)
             resp = None
         if resp is not None:
-            htm_path.write_text(resp.text, encoding="utf-8")
-    pdf_path = mdir / "agenda.pdf"
+            council_store_agenda(key, resp.text, htm_path, pdf_path, txt_path)
     for url in (
         f"{COUNCIL_BASE}/{dstr}/documents/{code}{dstr}ag.pdf",
         f"{COUNCIL_BASE}/{dstr}/{code}{dstr}ag.pdf",
     ):
         if download_file(fetcher, url, pdf_path) is True:
             break
-    txt_path = mdir / "agenda.txt"
     if not txt_path.exists():
         if htm_path.exists():
             txt_path.write_text(
@@ -538,6 +545,7 @@ def council_download_docs(fetcher, body_dir, key, m, today, counters):
             "pdf": f"meetings/{key}/agenda.pdf" if pdf_path.exists() else None,
             "txt": f"meetings/{key}/agenda.txt",
         }
+    council_attachments(fetcher, key, m, mdir, dstr, code)
 
     # Minutes (published ~2 weeks after the meeting).
     min_path = mdir / "minutes.pdf"
@@ -556,6 +564,49 @@ def council_download_docs(fetcher, body_dir, key, m, today, counters):
         }
     elif not m.get("minutes"):
         m["minutes"] = {"url": min_url, "published": False}
+
+
+def council_store_agenda(key, html: str, htm_path: Path, pdf_path: Path,
+                         txt_path: Path) -> None:
+    """Write a fetched agenda page, and drop the stale PDF and text on change.
+
+    The text, not the HTML, decides: Cloudflare rewrites the obfuscated
+    e-mail links of the page on every request.
+    """
+    text = html_to_text(html)
+    if htm_path.exists() and txt_path.exists():
+        if txt_path.read_text(encoding="utf-8") == text:
+            return
+        log.info("council %s: the agenda changed; replacing it", key)
+        pdf_path.unlink(missing_ok=True)
+    htm_path.write_text(html, encoding="utf-8")
+    txt_path.write_text(text, encoding="utf-8")
+
+
+def council_attachments(fetcher, key, m, mdir: Path, dstr: str,
+                        code: str) -> None:
+    """Download the reports, memos and motions the agenda page links.
+
+    They sit next to the agenda, in council.vancouver.ca/<date>/documents/.
+    The agenda PDF itself, and minutes of any meeting, are left out.
+    """
+    htm_path = mdir / "agenda.htm"
+    if not htm_path.exists():
+        return
+    page = f"{COUNCIL_BASE}/{dstr}/{code}{dstr}ag.htm"
+    prefix = f"{COUNCIL_BASE}/{dstr}/documents/"
+    soup = BeautifulSoup(htm_path.read_text(encoding="utf-8"), "html.parser")
+    seen: set[str] = set()
+    for a in soup.find_all("a", href=True):
+        url = urljoin(page, a["href"]).split("#", 1)[0]
+        name = url.rsplit("/", 1)[-1]
+        if not url.startswith(prefix) or not name.lower().endswith(".pdf"):
+            continue
+        lower = name.lower()
+        if lower in seen or COUNCIL_SKIP_DOC_RE.search(lower):
+            continue
+        seen.add(lower)
+        parkboard_attach(fetcher, mdir, key, m, url)
 
 
 def council_bylaws(fetcher, body_dir, key, m, unresolved):
