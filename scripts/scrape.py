@@ -10,8 +10,8 @@ routines can do pure synthesis without touching the network.
 
 All output is written under the data directory (VANCOUVER_DATA_DIR or
 --data-dir; default /mnt/hyperion_share_fast/vancouver_meeting_reports), which
-lives outside the git repo — the repo holds only the scripts. Usually invoked
-via scripts/nightly.sh.
+lives outside the git repo — the repo holds only the scripts. Run nightly by
+a systemd user timer on Hyperion.
 
 Each body is scraped independently; one body failing does not stop the others.
 """
