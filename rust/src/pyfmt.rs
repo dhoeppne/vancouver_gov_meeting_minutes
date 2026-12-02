@@ -131,6 +131,40 @@ fn write(v: &Value, indent: usize, level: usize, sort_keys: bool, out: &mut Stri
     }
 }
 
+/// `json.dumps(v)`: one line, `", "` and `": "` separators.
+pub fn dumps_compact(v: &Value) -> String {
+    fn w(v: &Value, out: &mut String) {
+        match v {
+            Value::Array(a) => {
+                out.push('[');
+                for (i, x) in a.iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(", ");
+                    }
+                    w(x, out);
+                }
+                out.push(']');
+            }
+            Value::Object(m) => {
+                out.push('{');
+                for (i, (k, x)) in m.iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(", ");
+                    }
+                    escape_ascii(k, out);
+                    out.push_str(": ");
+                    w(x, out);
+                }
+                out.push('}');
+            }
+            other => write(other, 0, 0, false, out),
+        }
+    }
+    let mut out = String::new();
+    w(v, &mut out);
+    out
+}
+
 /// `json.dumps(v, indent=indent, sort_keys=sort_keys)`, ensure_ascii on.
 pub fn dumps(v: &Value, indent: usize, sort_keys: bool) -> String {
     let mut out = String::new();
