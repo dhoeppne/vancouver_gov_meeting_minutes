@@ -10,3 +10,6 @@ logs/
 vancouver_city_council/
 vancouver_park_board/
 vancouver_school_board/
+
+# Rust build output.
+rust/target/
