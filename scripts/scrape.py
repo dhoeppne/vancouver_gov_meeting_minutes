@@ -40,6 +40,7 @@ from curl_cffi import requests
 from curl_cffi.requests.exceptions import HTTPError, RequestException
 
 from _env import load_env
+import places
 
 BODY_DIRS = {
     "council": "vancouver_city_council",
@@ -753,7 +754,16 @@ def process_council(fetcher, body_dir, today, args):
 
     manifest["backfill_complete"] = True
     save_manifest(body_dir, manifest)
+    tag_places(fetcher, body_dir, manifest, today)
     return counters
+
+
+def tag_places(fetcher, body_dir: Path, manifest: dict, today) -> None:
+    """Write places.json for upcoming agendas. A failure only logs."""
+    try:
+        places.tag_meetings(fetcher, body_dir, manifest, today, DATA_DIR)
+    except Exception:  # noqa: BLE001 - never fail the body on this step
+        log.exception("places: tagging failed for %s", body_dir.name)
 
 
 # --------------------------------------------------------------------------
@@ -936,6 +946,7 @@ def process_parkboard(fetcher, body_dir, today, args):
 
     manifest["backfill_complete"] = True
     save_manifest(body_dir, manifest)
+    tag_places(fetcher, body_dir, manifest, today)
     return counters
 
 

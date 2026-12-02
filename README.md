@@ -40,11 +40,15 @@ server — nothing depends on a desktop app or on git.
 vancouver_city_council/        # same shape for _park_board / _school_board
 ├── manifest.json              # single source of truth the report step reads
 ├── meetings/<key>/            # agenda.pdf/.txt, minutes.pdf/.txt, attachments/
+│                              # + places.json (upcoming Council/Park Board agendas)
 ├── bylaws/                    # cited bylaw/policy PDFs + .txt (+ _unresolved.json)
 └── reports/<key>.md + .pdf    # synthesized reports
+places_cache.json              # address lookups, shared by all bodies
 
 # In the git repo (scripts only):
 scripts/scrape.py              # nightly scraper → $VANCOUVER_DATA_DIR
+scripts/places.py              # tags agenda addresses with their local area
+scripts/data/local-area-boundary.geojson  # the 22 City local areas
 scripts/generate_reports.sh    # headless report synthesis + email
 scripts/nightly.sh             # cron entrypoint (scrape, then reports)
 scripts/md_to_pdf.py           # report.md -> report.pdf (markdown2 + xhtml2pdf)
@@ -67,6 +71,19 @@ VSB: `board`, `special`, `delegation`.
 | Council bylaws | `bylaws.vancouver.ca` (`consolidated/{n}.pdf`, `{n}c.PDF`) | cited as "By-law No. N" in agendas/minutes |
 | Park bylaws | `parkboardmeetings.vancouver.ca/files/BYLAW-*.pdf` | plus consolidated 2024 park bylaws |
 | VSB policies | `vsb.bc.ca/board-policies-and-bylaws` | cited as "Policy N" in minutes |
+| Local areas | City open data: `property-addresses` API, `local-area-boundary` (shipped in `scripts/data/`) | Open Government Licence – Vancouver. See below |
+
+### Local areas of agenda addresses
+
+After the Council and Park Board scrapes, `scripts/places.py` reads each upcoming agenda. It reads the agenda text and the start of each attachment. It finds street addresses with the same pattern as council-mcp's `read_agenda`. Each address is looked up in the City's `property-addresses` dataset, a keyless API. An exact civic number comes first; otherwise the nearest address within 100 numbers on the same street, same side first. The point is then placed in one of the 22 `local-area-boundary` polygons.
+
+The result is `meetings/<key>/places.json`, keyed by the address as the agenda writes it:
+
+```json
+{"source": "...", "places": {"2111 Main Street": {"local_area": "Mount Pleasant", "lat": 49.266, "lon": -123.101, "match": "2111 MAIN ST", "exact": true}}}
+```
+
+`local_area` is `null` when no address point was found. Lookups are cached in `places_cache.json`; a miss is retried after 30 days. A run makes at most 150 lookups in 5 minutes. It stops after 3 failures in a row. Any failure only logs, so the scrape never waits on it. To refresh the boundaries, download the GeoJSON export of `local-area-boundary` and keep only `name` and the geometry.
 
 ## Server setup (fresh Ubuntu)
 
