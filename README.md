@@ -62,7 +62,7 @@ VSB: `board`, `special`, `delegation`.
 | Body | Source | Notes |
 |---|---|---|
 | City Council | RSS feed `covapp.vancouver.ca/councilMeetingPublic/rss.aspx?ChangedInLastXDays=N`; docs at `council.vancouver.ca/YYYYMMDD/<type>YYYYMMDD{ag,min}` | RSS is primary discovery (one request, all meeting types incl. business-licence hearings, flags cancellations); falls back to per-type date-folder probing if the (intermittently flaky) feed is down. Minutes lag ~2 weeks. Until a meeting is over, the agenda page is fetched every run and replaced when its text changes. The reports, memos and motions it links (`documents/*.pdf`) go into `attachments/` |
-| Park Board | `parkboardmeetings.vancouver.ca/YYYY/index.htm` | Cloudflare-protected → scraper uses curl_cffi Chrome impersonation |
+| Park Board | `parkboardmeetings.vancouver.ca/YYYY/index.htm` | Cloudflare-protected → scraper uses curl_cffi Chrome impersonation. A revised agenda gets a new file name (`AGENDA_PB20240527-REVISED_000.pdf`). When the folder links a new agenda name, it replaces `agenda.pdf` and `agenda.txt`, as Council does |
 | School Board | CMS media-library API behind `vsb.bc.ca/meeting-agendas-and-minutes` | media URLs contain hashes; never constructed, always discovered |
 | Council bylaws | `bylaws.vancouver.ca` (`consolidated/{n}.pdf`, `{n}c.PDF`) | cited as "By-law No. N" in agendas/minutes |
 | Park bylaws | `parkboardmeetings.vancouver.ca/files/BYLAW-*.pdf` | plus consolidated 2024 park bylaws |
@@ -223,6 +223,8 @@ minimal environment can find `node`/`claude`, your Claude credential,
 
 Useful scraper flags: `--body council|parkboard|vsb`, `--dry-run` (discovery
 only), `--data-dir DIR`, `--window-start YYYY-MM-DD`, `--log-dir DIR`.
+
+Tests need no network: `.venv/bin/python -m unittest discover -s tests`.
 
 ## Report generation (headless) & email
 

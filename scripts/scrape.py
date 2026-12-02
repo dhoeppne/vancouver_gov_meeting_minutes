@@ -110,6 +110,8 @@ PARK_ATTACHMENT_PREFIXES = (
 # A Park Board folder also posts the minutes of earlier meetings, for adoption.
 # The date in a file name (MINUTES_pb_20261026-Board.pdf) names its meeting.
 PARK_DOC_DATE_RE = re.compile(r"(\d{8})")
+# A revised agenda gets a new name: AGENDA_PB20240527-REVISED_000.pdf.
+PARK_REVISED_RE = re.compile(r"REVISED(?:[_-]?(\d+))?")
 
 # Metro Vancouver Regional District (MVRD) Board. The agenda page is rendered
 # client-side, but the files follow one name pattern, so dates are probed:
@@ -873,18 +875,15 @@ def process_parkboard(fetcher, body_dir, today, args):
         if not repaired and m["status"] == "stale" and key not in folders:
             continue
         mdir.mkdir(parents=True, exist_ok=True)
+        agenda_urls = [u for u in folders.get(key, [])
+                       if parkboard_classify(u.rsplit("/", 1)[-1]) == "agenda"]
+        if agenda_urls:
+            parkboard_store_agenda(fetcher, mdir, key, m,
+                                   parkboard_latest_agenda(agenda_urls))
         for url in folders.get(key, []):
             name = url.rsplit("/", 1)[-1]
             kind = parkboard_classify(name)
-            if kind == "agenda":
-                if download_file(fetcher, url, mdir / "agenda.pdf") is True:
-                    extract_pdf_text(mdir / "agenda.pdf", mdir / "agenda.txt")
-                    m["agenda"] = {
-                        "url": url,
-                        "pdf": f"meetings/{key}/agenda.pdf",
-                        "txt": f"meetings/{key}/agenda.txt",
-                    }
-            elif kind == "attachment":
+            if kind == "attachment":
                 parkboard_attach(fetcher, mdir, key, m, url)
             elif kind == "bylaw":
                 dest = body_dir / "bylaws" / name
@@ -937,6 +936,56 @@ def process_parkboard(fetcher, body_dir, today, args):
     manifest["backfill_complete"] = True
     save_manifest(body_dir, manifest)
     return counters
+
+
+def parkboard_latest_agenda(urls: list[str]) -> str:
+    """The newest revision among the agenda files a folder links.
+
+    A revised agenda gets a new file name, such as
+    AGENDA_PB20240527-REVISED_000.pdf. The folder usually links only the new
+    file. When it links several, a REVISED name wins, then the highest
+    revision number, then the last link on the page.
+    """
+    def rank(pair: tuple[int, str]) -> tuple[int, int, int]:
+        pos, url = pair
+        name = url.rsplit("/", 1)[-1].upper()
+        mm = PARK_REVISED_RE.search(name)
+        if not mm:
+            return (0, -1, pos)
+        return (1, int(mm.group(1) or 0), pos)
+
+    return max(enumerate(urls), key=rank)[1]
+
+
+def parkboard_store_agenda(fetcher, mdir: Path, key: str, m, url: str) -> None:
+    """Download the agenda of a meeting, and replace it when it is revised.
+
+    A revision is a new file name in the folder. The new PDF is downloaded
+    first, and only then replaces agenda.pdf and agenda.txt, as Council does.
+    A failed download keeps the agenda already held.
+    """
+    pdf_path = mdir / "agenda.pdf"
+    txt_path = mdir / "agenda.txt"
+    held = (m.get("agenda") or {}).get("url")
+    name = url.rsplit("/", 1)[-1]
+    if held and pdf_path.exists() \
+            and held.rsplit("/", 1)[-1].lower() != name.lower():
+        new_pdf = mdir / "agenda.new.pdf"
+        if download_file(fetcher, url, new_pdf) is not True:
+            new_pdf.unlink(missing_ok=True)
+            return
+        log.info("parkboard %s: the agenda was revised (%s -> %s); "
+                 "replacing it", key, held.rsplit("/", 1)[-1], name)
+        os.replace(new_pdf, pdf_path)
+        txt_path.unlink(missing_ok=True)
+    elif download_file(fetcher, url, pdf_path) is not True:
+        return
+    extract_pdf_text(pdf_path, txt_path)
+    m["agenda"] = {
+        "url": url,
+        "pdf": f"meetings/{key}/agenda.pdf",
+        "txt": f"meetings/{key}/agenda.txt",
+    }
 
 
 def parkboard_doc_date(name: str) -> str | None:
