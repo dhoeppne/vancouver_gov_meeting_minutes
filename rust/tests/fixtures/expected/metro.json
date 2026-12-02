@@ -1,0 +1,11 @@
+{
+ "counters": {
+  "new_meetings": 1,
+  "new_minutes": 0
+ },
+ "manifest": "{\n  \"body\": \"metro_vancouver_board\",\n  \"schema_version\": 1,\n  \"backfill_complete\": true,\n  \"probed_empty\": {\n    \"2026-11-17\": \"2026-12-02\",\n    \"2026-11-18\": \"2026-12-02\",\n    \"2026-11-19\": \"2026-12-02\",\n    \"2026-11-20\": \"2026-12-02\",\n    \"2026-11-23\": \"2026-12-02\",\n    \"2026-11-24\": \"2026-12-02\",\n    \"2026-11-25\": \"2026-12-02\",\n    \"2026-11-26\": \"2026-12-02\",\n    \"2026-11-30\": \"2026-12-02\",\n    \"2026-12-01\": \"2026-12-02\",\n    \"2026-12-02\": \"2026-12-02\",\n    \"2026-12-03\": \"2026-12-02\",\n    \"2026-12-04\": \"2026-12-02\",\n    \"2026-12-07\": \"2026-12-02\",\n    \"2026-12-08\": \"2026-12-02\",\n    \"2026-12-09\": \"2026-12-02\",\n    \"2026-12-10\": \"2026-12-02\",\n    \"2026-12-11\": \"2026-12-02\",\n    \"2026-12-14\": \"2026-12-02\",\n    \"2026-12-15\": \"2026-12-02\",\n    \"2026-12-16\": \"2026-12-02\"\n  },\n  \"meetings\": {\n    \"2026-11-27_board\": {\n      \"date\": \"2026-11-27\",\n      \"type\": \"board\",\n      \"type_label\": \"MVRD Board\",\n      \"status\": \"agenda_only\",\n      \"source_url\": \"https://metrovancouver.org/boards/GVRD/RD-2026-11-27-AGE.pdf\",\n      \"agenda\": {\n        \"url\": \"https://metrovancouver.org/boards/GVRD/RD-2026-11-27-AGE.pdf\",\n        \"pdf\": \"meetings/2026-11-27_board/agenda.pdf\",\n        \"txt\": \"meetings/2026-11-27_board/agenda.txt\"\n      },\n      \"minutes\": {\n        \"url\": \"https://metrovancouver.org/boards/GVRD/RD-2026-11-27-MIN.pdf\",\n        \"published\": false\n      },\n      \"attachments\": [],\n      \"bylaws\": [],\n      \"first_seen\": \"2026-12-02\",\n      \"last_checked\": \"2026-12-02\"\n    }\n  }\n}\n",
+ "files": {
+  "metro_vancouver_board/meetings/2026-11-27_board/agenda.pdf": "55eadca610f1989f70160feb8f2f1853db6496097e80cffacd782fc681c30e1f",
+  "metro_vancouver_board/meetings/2026-11-27_board/agenda.txt": "d2c3e9569ef5a095e67fba0ccc2a90dc88e8665a0dbcd4087a499941dd3265ff"
+ }
+}

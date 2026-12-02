@@ -1,0 +1,420 @@
+<!DOCTYPE HTML>
+<html lang="en"><!-- InstanceBegin template="/Templates/boardmeetings_fixedwidth.dwt" codeOutsideHTMLIsLocked="true" -->
+<!-- DW6 -->
+<head>
+<meta charset="UTF-8">
+
+<!-- InstanceBeginEditable name="title" -->
+<title>Park Board Meetings and Decisions 2026 | City of Vancouver</title>
+<meta name="DC.Description" content="The Vancouver Board of Parks and Recreation maintains and enhances the quality of life of all citizens of Vancouver by ensuring the provision of park and recreation facilities.">
+<meta name="Keywords" content="vancouver, british columbia, bc, canada, parks, park, recreation, rec, board, meeting, agenda">
+<meta name="DC.Date" content="2009-01-20">
+<meta name="DC.Publisher" content="Parks, Board">
+<meta name="DC.Coverage" content="9999-12-31">
+<meta name="DC.Creator" content="Brenda Greenwood">
+<meta name="DC.Type" content="text">
+<meta name="DC.Format" content="html">
+<meta name="DC.Language" content="en">
+<!-- InstanceEndEditable -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="DC.Type" content="text">
+<meta name="DC.Format" content="html">
+<meta name="DC.Language" content="en">
+<link rel="icon" href="/images/pbicon.ico" type="image/x-icon" />
+<link rel="shortcut icon" href="/images/pbicon.ico" type="image/x-icon" />
+<link rel="stylesheet" href="/stylesheets/inside_fixedwidth.css?v20230913" type="text/css">
+<link rel="stylesheet" href="/stylesheets/leftmenu.css?v20230329" type="text/css">
+<link rel="stylesheet" href="/stylesheets/jquery-ui.css" type="text/css">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.1/css/all.css" integrity="sha384-vp86vTRFVJgpjF9jiIGPEEqYqlDwgyBgEF109VFjmqGmIY/Y4HV4d3Gp2irVfcrp" crossorigin="anonymous"/>
+<link href="//fonts.googleapis.com/css?family=Noto+Sans:400,500,700" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" id="cssGrid" href="https://vancouver.ca/resources/global/v6/css/grid.css" />
+<link rel="stylesheet" id="cssLayout" href="https://vancouver.ca/resources/global/v6/css/layout.css" />
+<link rel="stylesheet" id="cssControls" href="https://vancouver.ca/resources/global/v6/css/controls.css" />
+
+<!-- <link id="bscss" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous"/> -->
+<!-- <script id="bsjs" src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script> -->
+
+<!--[if !(IE)]><!-->
+<!--link id="bscss" rel="stylesheet" href="/stylesheets/bootstrap.min.css"/>
+<script id="bsjs" src="/js/bootstrap.bundle.min.js"></script//-->
+<!--<![endif]-->
+<!--[if IE]>
+  <link rel="stylesheet" type="text/css" href="/stylesheets/ie-only.css" />
+<![endif]-->
+
+<link id="bscss" rel="stylesheet" href="/stylesheets/bootstrap-basic.css"/>
+
+	
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/printable-fixedwidth.js"></script>
+<script type="text/javascript" src="/js/popupwindow.js"></script>
+<script type="text/javascript" src="/js/copyright.js"></script>
+<script type="text/javascript" src="/js/mm_scripts.js"></script>
+<script type="text/javascript" src="/js/formvalidation.js"></script>
+<script type="text/javascript" src="/js/checkannc.js"></script>
+<script type="text/javascript" src="/js/quicksearch.js"></script>
+
+<script language="JavaScript">
+$( document ).ready(function() {
+	$('.copyRightFooterYear').text( (new Date).getFullYear() );
+	
+	$("#qt").on("focus", function(){
+		if ($("#qt").val() == "Search")
+			$("#qt").val("");
+	});
+});
+</script>
+<!-- InstanceBeginEditable name="head" --><!-- InstanceEndEditable -->
+<!-- Google Tag Manager -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M256FH" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-M256FH');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body onload="windowPopSetup(); ">
+<div id="glove"> <a name="top" id="top"></a>
+  <header class="cov-header">
+  	<div class="container-fluid nav-cov-logo"  style="display: block;">
+      <div class="skip-links container">
+      <a href="#printReady" class="sr-only sr-only-focusable skip-links">Skip navigation</a>
+   	  </div>
+      <nav class="container" >
+      <a href="https://vancouver.ca" class="cov-logo"> <img src="https://vancouver.ca/resources/images/cov-city-emblem-mini.png" alt="City of Vancouver" /> vancouver.ca </a>
+      <a href="https://vancouver.ca/your-government/vancouver-board-of-parks-and-recreation.aspx" class="cov-logo"> <img src="https://vancouver.ca/resources/images/cov-parkboard-logo-mini.png" alt="Park Board" /> Park Board </a>
+      </nav>
+  	</div>
+  <div class="container-fluid nav-app-logo">
+  <!--<div id="headerContainer">-->
+      <nav class="container navbar navbar-expand-md navbar-light">
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#basic-navbar-nav" aria-controls="basic-navbar-nav" aria-label="Toggle navigation" aria-expanded="false" id="menu-icon1"><span class="navbar-toggler-icon"></span></button>
+      <div class="cov-logo-blue-block"> 
+		  <!--img class="cov-print-logo" src="https://vancouver.ca/images/cov/cov-print-logo.png" alt="City Of Vancouver home page" />
+		  <a href="https://vancouver.ca" class="cov-logo-blue"> <img class="cov-white-logo" src="https://vancouver.ca/images/cov/ui/citylogo.png" alt="City Of Vancouver home page" /> </a> 
+		  <a href="//vancouver.ca/your-government/vancouver-board-of-parks-and-recreation.aspx"><img class="parkLogo"  src="/images/park-board-logo-white.png" alt="Park Board home page"></a//-->
+		  <a href="/index.htm" class="cov-title-blue"><span class="nav-app-title display-1">Vancouver Board of Parks and Recreation</span></a></div>
+      <div class="navbar-collapse collapse" id="basic-navbar-nav">
+        <ul class="navbar-nav" style="margin-bottom: 0">
+              <li class="nav-item"><a class="nav-link" href="/index.htm">Board Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="//vancouver.ca/your-government/vancouver-board-of-parks-and-recreation.aspx">About the Park Board</a></li>
+              <li class="nav-item"><a class="nav-link" href="//vancouver.ca/your-government/park-board-commissioners.aspx">Current Commissioners</a></li>
+              <li class="nav-item"><a class="nav-link" href="/pastcommissioners.htm">Past Commissioners</a></li>
+              <li class="nav-item"><a class="nav-link" href="/delegations.htm">Communicate with the Board</a></li>
+			  <li class="nav-item"><a class="nav-link" href="/2026/index.htm">2026 Meetings</a></li>
+			  <li class="nav-item"><a class="nav-link" href="/2025/index.htm">2025 Meetings</a></li>
+			  <li class="nav-item"><a class="nav-link" href="/2024/index.htm">2024 Meetings</a></li>  
+			  <li class="nav-item"><a class="nav-link" href="/2023/index.htm">2023 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2022/index.htm">2022 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2021/index.htm">2021 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2020/index.htm">2020 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2019/index.htm">2019 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2018/index.htm">2018 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2017/index.htm">2017 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2016/index.htm">2016 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2015/index.htm">2015 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2014/index.htm">2014 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2013/index.htm">2013 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2012/index.htm">2012 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2011/index.htm">2011 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2010/index.htm">2010 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2009/index.htm">2009 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2008/index.htm">2008 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2007/index.htm">2007 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2006/index.htm">2006 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2005/index.htm">2005 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2004/index.htm">2004 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2003/index.htm">2003 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2002/index.htm">2002 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2001/index.htm">2001 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2000/index.htm">2000 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1999/index.htm">1999 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1998/index.htm">1998 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1997/index.htm">1997 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1996/index.htm">1996 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1995/index.htm">1995 Meetings</a></li>
+              <li class="line">&nbsp; </li>
+          </ul>
+      </div>
+	  </nav>
+    </div>
+  </header>
+      <!--<h1>Vancouver Board of Parks and Recreation</h1>-->
+      <div id="searchbox">
+        <input type="text" maxlength="18" style="width:110px; font-family:Arial; font-size:10px" id="qt1" onfocus="this.value=''" onkeypress="qtkp(event)">
+        &nbsp;&nbsp;<a href="javascript:void(doquery('qt1'))">Search</a></div>
+      <!--
+  <a href="../search/index.htm"><img src="../images/a-z.gif" style="float:right; margin-right: 10px; margin-top: 7px;" alt="A-Z Index"></a>
+  <a href="javascript:void(printContent())"><img src="../images/printericon.gif" style="float:right; margin-right: 5px; margin-top: 7px;" alt="" title="Printable page"></a>
+  <a href="http://www.twitter.com/ParkBoard" target="_blank"><img src="../images/icon_twitter.gif" style="float:right; margin-right: 5px; margin-top: 7px;" alt="" title="Follow us on Twitter"></a>
+  <a href="http://www.facebook.com/parkboard" target="_blank"><img src="../images/icon_facebook.gif" style="float:right; margin-right: 5px; margin-top: 7px;" alt="" title="Find us on Facebook"></a>
+//--> 
+	  
+      <div style="clear:both;"></div>
+  <div id="bodyContainer">
+    <div class="container">
+      <div class="row">
+        <div class="container-content"><!--<div class="col-sm-4 leftcol">--><!-- LEFT SIDE MENU -->
+          <div id="leftmenu">
+            <ul style="margin-bottom: 0">
+              <li class="head"><a href="/index.htm">Board Meetings</a></li>
+              <li class="line">&nbsp;</li>
+              <li><a href="//vancouver.ca/your-government/vancouver-board-of-parks-and-recreation.aspx">About the Park Board</a></li>
+              <li><a href="//vancouver.ca/your-government/park-board-commissioners.aspx">Current Commissioners</a></li>
+              <li><a href="/pastcommissioners.htm">Past Commissioners</a></li>
+              <li><a href="/delegations.htm">Communicate with the Board</a></li>
+              <li class="line">&nbsp;</li>
+			  <li><a href="/2026/index.htm">2026 Meetings</a></li>
+			  <li><a href="/2025/index.htm">2025 Meetings</a></li>
+			  <li><a href="/2024/index.htm">2024 Meetings</a></li>
+			  <li><a href="/2023/index.htm">2023 Meetings</a></li>
+              <li><a href="/2022/index.htm">2022 Meetings</a></li>
+              <li><a href="/2021/index.htm">2021 Meetings</a></li>
+              <li><a href="/2020/index.htm">2020 Meetings</a></li>
+              <li><a href="/2019/index.htm">2019 Meetings</a></li>
+              <li><a href="/2018/index.htm">2018 Meetings</a></li>
+              <li><a href="/2017/index.htm">2017 Meetings</a></li>
+              <li><a href="/2016/index.htm">2016 Meetings</a></li>
+              <li><a href="/2015/index.htm">2015 Meetings</a></li>
+              <li><a href="/2014/index.htm">2014 Meetings</a></li>
+              <li><a href="/2013/index.htm">2013 Meetings</a></li>
+              <li><a href="/2012/index.htm">2012 Meetings</a></li>
+              <li><a href="/2011/index.htm">2011 Meetings</a></li>
+              <li><a href="/2010/index.htm">2010 Meetings</a></li>
+              <li><a href="/2009/index.htm">2009 Meetings</a></li>
+              <li><a href="/2008/index.htm">2008 Meetings</a></li>
+              <li><a href="/2007/index.htm">2007 Meetings</a></li>
+              <li><a href="/2006/index.htm">2006 Meetings</a></li>
+              <li><a href="/2005/index.htm">2005 Meetings</a></li>
+              <li><a href="/2004/index.htm">2004 Meetings</a></li>
+              <li><a href="/2003/index.htm">2003 Meetings</a></li>
+              <li><a href="/2002/index.htm">2002 Meetings</a></li>
+              <li><a href="/2001/index.htm">2001 Meetings</a></li>
+              <li><a href="/2000/index.htm">2000 Meetings</a></li>
+              <li><a href="/1999/index.htm">1999 Meetings</a></li>
+              <li><a href="/1998/index.htm">1998 Meetings</a></li>
+              <li><a href="/1997/index.htm">1997 Meetings</a></li>
+              <li><a href="/1996/index.htm">1996 Meetings</a></li>
+              <li><a href="/1995/index.htm">1995 Meetings</a></li>
+              <li class="line">&nbsp;</li>
+            </ul>
+          </div>
+			<!-- MAIN CONTENT AREA -->
+          <div class="col-sm-8">
+          <div class="midcol"><div id="printReady"><!-- InstanceBeginEditable name="content" -->
+
+
+    <h2 class="standardtop">2026 Committee and Board Meetings</h2>
+    <a name="board"></a>
+	<br>
+	<p><a href="#board">Committee Meetings</a> | <a href="#in-camera">In-camera info release</a></p>
+	<h3>Committee Meetings</h3>
+        <table id="board" width="100%" class="tablebordernone paddedabove10px">
+  <tr class="tablerowheader">
+    <th colspan="4" class="tablecelllined">Committee Meetings begin at 6:30pm, Board Meetings  immediately follow (unless noted)</th>
+  </tr>
+  <tr class="tablerowunshaded">
+    <td width="32%" class="tablecelllined">January 19</td>
+		<td bgcolor="#FFFFFF" class="tablecelllined"><div align="center"><a href="20260119/index.htm">Agenda &amp; Reports</a>		  <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000.gif"> </div></td>
+        <td bgcolor="#FFFFFF" class="tablecelllined"><div align="center"><a href="20260119/MINUTES_pb_20260119.pdf">Minutes</a>          <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+        <td width="28%" class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowshaded">
+    <td class="tablecelllined">February 2</td>
+		<td class="tablecelllined"><div align="center"><a href="20260202/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000.gif"></div></td>
+        <td class="tablecelllined"><div align="center"><a href="20260202/MINUTES_pb_20260202.pdf">Minutes</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+    <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowunshaded">
+    <td class="tablecelllined">February 23</td>
+		<td bgcolor="#FFFFFF" class="tablecelllined"><div align="center"><a href="20260223/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000.gif"></div></td>
+		<td bgcolor="#FFFFFF" class="tablecelllined"><div align="center"><a href="20260223/MINUTES_pb_20260223.pdf">Minutes</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+    <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowshaded">
+    <td class="tablecelllined"><p style="margin-top: 0; margin-bottom: 0">March 9</p>
+      <p style="margin-top: 0; margin-bottom: 0;">Recovening March 10 (6:30pm) </p></td>
+		<td class="tablecelllined"><div align="center"><a href="20260309/index.htm">Agenda &amp; Reports</a>  <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000.gif"></div></td>
+		<td class="tablecelllined"><div align="center"><a href="20260309/MINUTES_pb_20260309.pdf">Minutes</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+        <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowunshaded">
+    <td class="tablecelllined"><p style="margin-top: 0; margin-bottom: 0">March 30 - Committee</p>
+      <p style="margin-top: 0; margin-bottom: 0;">March 31 - Board (6:30pm)</p></td>
+		<td bgcolor="#FFFFFF" class="tablecelllined"><div align="center"><a href="20260330/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td bgcolor="#FFFFFF" class="tablecelllined"><div align="center"><a href="20260330/MINUTES_pb_20260330.pdf">Minutes</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+    <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+	<tr class="tablerowshaded">
+    <td class="tablecelllined">April 7 (Special - <strong>5:30pm</strong>) </td>
+		<td class="tablecelllined"><div align="center"><a href="20260407s/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined"><div align="center"><a href="20260407s/MINUTES_PB-20260407s.pdf">Minutes</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+        <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowunshaded">
+    <td class="tablecelllined">April 13</td>
+		<td class="tablecelllined"><div align="center"><a href="20260413/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined"><div align="center"><a href="20260413/MINUTES_pb_20260413.pdf">Minutes</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+        <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowshaded">
+    <td class="tablecelllined">April 27</td>
+		<td class="tablecelllined"><div align="center"><a href="20260427/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined"><div align="center"><a href="20260427/MINUTES_pb_20260427.pdf">Minutes</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+        <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowshaded">
+    <td bgcolor="#FFFFFF" class="tablecelllined">May 4</td>
+		<td bgcolor="#FFFFFF" class="tablecelllined"><div align="center"><a href="20260504/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td bgcolor="#FFFFFF" class="tablecelllined"><div align="center"><a href="https://parkboardmeetings.vancouver.ca/2026/20260504/MINUTES_pb_20260504.pdf">Minutes</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+    <td bgcolor="#FFFFFF" class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowshaded">
+    <td class="tablecelllined">May 25</td>
+		<td class="tablecelllined"><div align="center"><a href="20260525/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined"><div align="center"><a href="20260525/MINUTES_pb_20260525.pdf">Minutes  <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </a></div></td>
+        <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowunshaded">
+    <td class="tablecelllined">June 1</td>
+		<td class="tablecelllined"><div align="center"><a href="20260601/index.htm">Agenda &amp; Reports </a><img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined"><div align="center"><a href="20260601/MINUTES_pb_20260601.pdf">Minutes</a>  <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+        <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+	<tr class="tablerowshaded">
+    <td class="tablecelllined">July 13</td>
+		<td class="tablecelllined"><div align="center"><a href="20260713/index.htm">Agenda &amp; Reports</a>  <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined"><div align="center"><a href="20260713/MINUTES_pb_20260713.pdf">Minutes</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+    <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowunshaded">
+    <td class="tablecelllined">July 20 (Special - 6:30pm) </td>
+		<td class="tablecelllined"><div align="center"><a href="20260720/index.htm">Agenda &amp; Reports <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </a></div></td>
+		<td class="tablecelllined"><div align="center"><a href="http://parkboardmeetings.vancouver.ca/2026/20260720/MINUTES_pb_20260720.pdf">Minutes <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"></a></div></td>
+        <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+	<tr class="tablerowshaded">
+    <td class="tablecelllined">July 27</td>
+		<td class="tablecelllined"><div align="center"><a href="20260727/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined"><div align="center"><a href="20260727/MINUTES_pb_20260727.pdf">Minutes <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"></a></div></td>
+        <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+  <tr class="tablerowunshaded">
+    <td class="tablecelllined">October 26</td>
+		<td class="tablecelllined"><div align="center"><a href="20261026/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined"><div align="center"><a href="20261026/MINUTES_pb_20261026.pdf">Minutes</a><a href="20260727/MINUTES_pb_20260727.pdf"><img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"></a></div></td>
+        <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+	<tr class="tablerowshaded">
+    <td class="tablecelllined">November 2 (Inaugural)</td>
+		<td class="tablecelllined"><div align="center"><a href="20261102/index.htm">Agenda</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined"><div align="center"><a href="20261102/MINUTES_pb_20261102.pdf">Minutes</a><a href="20260727/MINUTES_pb_20260727.pdf"><img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"></a></div></td>
+    <td class="tablecelllined"><div align="center"><a href="https://vandusengarden.org/plan-your-visit/hours-admission/">VanDusen Botanical Garden </a></div></td>
+  </tr>
+  <tr class="tablerowunshaded">
+    <td class="tablecelllined">November 16 (Special Budget) - Cancelled</td>
+		<td class="tablecelllined"><div align="center">n/a</div></td>
+		<td class="tablecelllined"><div align="center">n/a</div></td>
+    <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">Park Board Office</a></div></td>
+  </tr>
+	<tr class="tablerowshaded">
+    <td class="tablecelllined">November 30</td>
+		<td class="tablecelllined"><div align="center"><a href="20261130/index.htm">Agenda &amp; Reports</a> <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000_000.gif"> </div></td>
+		<td class="tablecelllined">&nbsp;</td>
+    <td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">City Hall </a></div></td>
+  </tr>
+	<tr class="tablerowunshaded">
+		<td class="tablecelllined">December 14</td>
+		<td class="tablecelllined">&nbsp;</td>
+		<td class="tablecelllined">&nbsp;</td>
+		<td class="tablecelllined"><div align="center"><a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">City Hall </a></div></td>
+	</tr>
+        </table>
+			<br>
+	<h3>In-camera info release</h3>
+	<table id="in-camera" width="100%" class="tablebordernone paddedabove10px">
+  <tr class="tablerowheader">
+    <th colspan="4" class="tablecelllined">In-camera meeting</th>
+  </tr>
+  <tr class="tablerowunshaded">
+    <td width="32%" class="tablecelllined">March 9</td>
+		<td bgcolor="#FFFFFF" class="tablecelllined"><a href="../documents/ICDECISIONColumbiaParkRenewal-20263031.pdf">Decision(s)</a>  <img width="12" height="12" alt="PDF" src="images/icon_pdf_000_001_000_000.gif"></td>
+  </tr>
+  <tr class="tablerowshaded">
+    <td class="tablecelllined">&nbsp;</td>
+		<td class="tablecelllined">&nbsp;</td>
+  </tr>
+	<tr class="tablerowunshaded">
+    <td class="tablecelllined">N/A</td>
+		<td class="tablecelllined">Meeting document</td>
+  </tr>
+	<tr class="tablerowshaded">
+    <td class="tablecelllined">N/A</td>
+		<td class="tablecelllined">Meeting document</td>
+  </tr>
+	<tr class="tablerowunshaded">
+    <td class="tablecelllined">N/A</td>
+		<td class="tablecelllined">Meeting document</td>
+  </tr>
+			  </table>
+		<a name="pe" id="pe"></a><a name="sb" id="sb"></a>
+		<p class="text10px"><a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank">
+            <img src="../../images/getacrobat.gif" alt="Get Adobe Reader" class="photoleft"></a> Many of the documents available
+              for download on this web site are created in <img src="../../images/pdf.gif" alt="PDF document"> Adobe
+              PDF format and can be viewed with the free
+              <a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank">Adobe
+          Reader</a> <img src="../../images/globe.gif" alt="">.</p>
+		<!-- #BeginLibraryItem "/Library/top_button.lbi" --><ul class="buttonstrip" style="line-height: 0px;"><li style="float: right;"><a href="#top" title="go to top of page"><img src="../../images/blackuparrow.gif" border="0" alt=""> Top</a></li></ul>
+	  <!-- #EndLibraryItem --><!-- InstanceEndEditable -->
+
+		  </div></div>
+		</div>
+        <!-- RIGHT COLUMN FEATURES AREA -->
+        <!--<div class="col-sm-2">-->
+        <div class="rightcol">
+        <!--
+		<form name="seek" method="get" action="http://former.vancouver.ca:8765/query.html" class="searchForm">
+			  <input type="hidden" value="all" name="col">
+			  <input type="hidden" value="url:/parks/board/" name="qp">
+			  <input id="qt" maxlength="50" name="qt" type="text" class="txt" title="Enter keywords" value="Search" style="width: 95px;height: 18px;">
+			  <input class="button" type="submit" value="Submit">
+		</form>
+		//-->
+		<a class="searchButton btn-primary" href="/search.htm" aria-label="Go to search the Vancouver Board of Parks and Recreation" title="Go to search the Vancouver Board of Parks and Recreation" target="_blank">Go to search</a>
+		<!-- InstanceBeginEditable name="features" --><img src="../../images/watermark_boardmeeting.jpg" alt="Park Board meeting sign" class="featurephoto"><!-- InstanceEndEditable -->
+		</div>
+	  </div>
+	</div>
+	</div>
+  </div>
+</div>
+	  <!--</div>-->
+  <!-- FOOTER -->
+<div class="row">
+  <div id="footerContainer">
+    <div class="footer">
+      <div class="footer-copyright">
+        <p style="margin-bottom: 0">&copy; <span class="copyRightFooterYear">2015</span> City of Vancouver</p>
+      </div>
+      <div class="footer-links">
+		<p><a title="Privacy policy " href="//vancouver.ca/your-government/privacy-policy.aspx">Privacy policy</a></p>&nbsp;
+		<p><a title="Freedom of Information" href="//vancouver.ca/your-government/freedom-of-information.aspx">Freedom of information</a></p>&nbsp; 
+		<p style="margin-bottom: 0"><a title="Feedback / Contact Us" href="//vancouver.ca/your-government/contact-the-city-of-vancouver.aspx">Feedback / Contact us</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">if (checkAnnc) checkAnnc();</script>
+<script>
+$(document).ready(function(){
+
+  $('#menu-icon1').on('click', function(){
+	$('.navbar-toggler').toggleClass('collapsed');
+    $('.navbar-collapse').toggleClass('show');
+	$('.navbar-toggler').attr('aria-expanded', function (i, attr) {
+    return attr == 'true' ? 'false' : 'true'
+	})
+    return false;
+  });
+});
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63bc67c1ac63cf6',t:'MTc5NjIyOTY0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63bc67c1ac63cf6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<!-- InstanceEnd --></html>

@@ -1,0 +1,952 @@
+{
+ "entries": {
+  "GET https://bylaws.vancouver.ca/consolidated/11879.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://bylaws.vancouver.ca/consolidated/12577.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://bylaws.vancouver.ca/consolidated/14006.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://bylaws.vancouver.ca/consolidated/14223.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://bylaws.vancouver.ca/consolidated/14316.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://bylaws.vancouver.ca/consolidated/14578.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://bylaws.vancouver.ca/consolidated/14660.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://bylaws.vancouver.ca/consolidated/3575.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://bylaws.vancouver.ca/consolidated/6555.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261125/": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261125/blhe20261125ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261125/cfsc20261125ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261125/inau20261125ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261125/phea20261125ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261125/pspc20261125ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261125/regu20261125ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261125/spec20261125ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261126/": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261126/blhe20261126ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261126/cfsc20261126ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261126/inau20261126ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261126/phea20261126ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261126/pspc20261126ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261126/regu20261126ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261126/spec20261126ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261127/": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261127/blhe20261127ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261127/cfsc20261127ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261127/inau20261127ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261127/phea20261127ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261127/pspc20261127ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261127/regu20261127ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261127/spec20261127ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261128/": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261128/blhe20261128ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261128/cfsc20261128ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261128/inau20261128ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261128/phea20261128ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261128/pspc20261128ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261128/regu20261128ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261128/spec20261128ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261129/": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261129/blhe20261129ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261129/cfsc20261129ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261129/inau20261129ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261129/phea20261129ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261129/pspc20261129ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261129/regu20261129ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261129/spec20261129ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261130/": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261130/blhe20261130ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261130/cfsc20261130ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261130/inau20261130ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261130/phea20261130ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261130/pspc20261130ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261130/regu20261130ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261130/spec20261130ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261201/": {
+   "error": "HTTP Error 403: "
+  },
+  "GET https://council.vancouver.ca/20261201/blhe20261201ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261201/cfsc20261201ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261201/documents/R1Presentation.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261201/documents/bylaws1to19.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261201/documents/comm1.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261201/documents/comm2.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261201/documents/comm3.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261201/documents/r1.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261201/documents/r2.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261201/documents/regu20261201ag.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261201/documents/regu20261201min.pdf": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261201/inau20261201ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261201/phea20261201ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261201/pspc20261201ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261201/regu20261201ag.htm": {
+   "body": "0c3329b5f8d4da43.bin",
+   "content_type": "text/html",
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261201/spec20261201ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261202/blhe20261202ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261202/cfsc20261202ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspc1.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspc2.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspc20261202ag.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspc20261202min.pdf": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspc3.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspc4.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspc5.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspcmotion1.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspcmotion2.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspcmotion3.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspcmotion4.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspcmotion5.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/documents/pspcmotion6.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/inau20261202ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261202/phea20261202ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261202/pspc20261202ag.htm": {
+   "body": "d0d9dc5ce76d40f8.bin",
+   "content_type": "text/html",
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261202/regu20261202ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261202/spec20261202ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261203/blhe20261203ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261203/cfsc20261203ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261203/inau20261203ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261203/phea20261203ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261203/pspc20261203ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261203/regu20261203ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261203/spec20261203ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261204/blhe20261204ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261204/cfsc20261204ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261204/inau20261204ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261204/phea20261204ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261204/pspc20261204ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261204/regu20261204ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261204/spec20261204ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261205/blhe20261205ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261205/cfsc20261205ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261205/inau20261205ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261205/phea20261205ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261205/pspc20261205ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261205/regu20261205ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261205/spec20261205ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261206/blhe20261206ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261206/cfsc20261206ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261206/inau20261206ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261206/phea20261206ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261206/pspc20261206ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261206/regu20261206ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261206/spec20261206ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261207/blhe20261207ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261207/cfsc20261207ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261207/inau20261207ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261207/phea20261207ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261207/pspc20261207ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261207/regu20261207ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261207/spec20261207ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261208/blhe20261208ag.htm": {
+   "body": "8e84b7a128150802.bin",
+   "content_type": "text/html",
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261208/cfsc20261208ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261208/documents/blhe20261208ag.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://council.vancouver.ca/20261208/documents/blhe20261208min.pdf": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261208/inau20261208ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261208/phea20261208ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261208/pspc20261208ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261208/regu20261208ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261208/spec20261208ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261209/blhe20261209ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261209/cfsc20261209ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261209/inau20261209ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261209/phea20261209ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261209/pspc20261209ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261209/regu20261209ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261209/spec20261209ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261210/blhe20261210ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261210/cfsc20261210ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261210/inau20261210ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261210/phea20261210ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261210/pspc20261210ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261210/regu20261210ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261210/spec20261210ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261211/blhe20261211ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261211/cfsc20261211ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261211/inau20261211ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261211/phea20261211ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261211/pspc20261211ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261211/regu20261211ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261211/spec20261211ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261212/blhe20261212ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261212/cfsc20261212ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261212/inau20261212ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261212/phea20261212ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261212/pspc20261212ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261212/regu20261212ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261212/spec20261212ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261213/blhe20261213ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261213/cfsc20261213ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261213/inau20261213ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261213/phea20261213ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261213/pspc20261213ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261213/regu20261213ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261213/spec20261213ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261214/blhe20261214ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261214/cfsc20261214ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261214/inau20261214ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261214/phea20261214ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261214/pspc20261214ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261214/regu20261214ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261214/spec20261214ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261215/blhe20261215ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261215/cfsc20261215ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261215/inau20261215ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261215/phea20261215ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261215/pspc20261215ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261215/regu20261215ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261215/spec20261215ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261216/blhe20261216ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261216/cfsc20261216ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261216/inau20261216ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261216/phea20261216ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261216/pspc20261216ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261216/regu20261216ag.htm": {
+   "status": 404
+  },
+  "GET https://council.vancouver.ca/20261216/spec20261216ag.htm": {
+   "status": 404
+  },
+  "GET https://covapp.vancouver.ca/councilMeetingPublic/rss.aspx?ChangedInLastXDays=9": {
+   "error": "HTTP 500 for https://covapp.vancouver.ca/councilMeetingPublic/rss.aspx?ChangedInLastXDays=9"
+  },
+  "GET https://media.vsb.bc.ca/media/Default/medialib/open-board-meeting-agenda-2026-dec-02.85ad5f94374.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://media.vsb.bc.ca/media/Default/medialib/public-delegation-board-meeting-agenda-2026-nov-30.8894d594452.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://media.vsb.bc.ca/media/Default/medialib/special-open-board-meeting-agenda-2026-nov-02.26af6793696.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://media.vsb.bc.ca/media/Default/medialib/special-open-board-meeting-agenda-2026-nov-09.9d7a0d93815.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-17-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-18-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-19-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-20-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-23-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-24-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-25-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-26-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-27-AGE.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-27-MIN.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-11-30-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-01-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-02-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-03-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-04-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-07-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-08-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-09-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-10-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-11-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-14-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-15-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://metrovancouver.org/boards/GVRD/RD-2026-12-16-AGE.pdf": {
+   "body": "727a5a7d586b1609.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-addresses/records?where=%28std_street%3D%22ABBOTT+ST%22+or+std_street%3D%22ABBOTT+STREET%22%29+and+%28civic_number%3D%221409%22+or+civic_number%3D%221410%22+or+civic_number%3D%221411%22+or+civic_number%3D%221412%22+or+civic_number%3D%221413%22+or+civic_number%3D%221414%22+or+civic_number%3D%221415%22+or+civic_number%3D%221416%22+or+civic_number%3D%221417%22+or+civic_number%3D%221418%22+or+civic_number%3D%221419%22+or+civic_number%3D%221420%22+or+civic_number%3D%221421%22+or+civic_number%3D%221422%22+or+civic_number%3D%221423%22+or+civic_number%3D%221424%22+or+civic_number%3D%221425%22+or+civic_number%3D%221426%22+or+civic_number%3D%221427%22+or+civic_number%3D%221428%22+or+civic_number%3D%221429%22+or+civic_number%3D%221430%22+or+civic_number%3D%221431%22+or+civic_number%3D%221432%22+or+civic_number%3D%221433%22+or+civic_number%3D%221434%22+or+civic_number%3D%221435%22+or+civic_number%3D%221436%22+or+civic_number%3D%221437%22+or+civic_number%3D%221438%22+or+civic_number%3D%221439%22+or+civic_number%3D%221440%22+or+civic_number%3D%221441%22+or+civic_number%3D%221442%22+or+civic_number%3D%221443%22+or+civic_number%3D%221444%22+or+civic_number%3D%221445%22+or+civic_number%3D%221446%22+or+civic_number%3D%221447%22+or+civic_number%3D%221448%22+or+civic_number%3D%221449%22+or+civic_number%3D%221450%22+or+civic_number%3D%221451%22+or+civic_number%3D%221452%22+or+civic_number%3D%221453%22+or+civic_number%3D%221454%22+or+civic_number%3D%221455%22+or+civic_number%3D%221456%22+or+civic_number%3D%221457%22+or+civic_number%3D%221458%22+or+civic_number%3D%221459%22+or+civic_number%3D%221460%22+or+civic_number%3D%221461%22+or+civic_number%3D%221462%22+or+civic_number%3D%221463%22+or+civic_number%3D%221464%22+or+civic_number%3D%221465%22+or+civic_number%3D%221466%22+or+civic_number%3D%221467%22+or+civic_number%3D%221468%22+or+civic_number%3D%221469%22+or+civic_number%3D%221470%22+or+civic_number%3D%221471%22+or+civic_number%3D%221472%22+or+civic_number%3D%221473%22+or+civic_number%3D%221474%22+or+civic_number%3D%221475%22+or+civic_number%3D%221476%22+or+civic_number%3D%221477%22+or+civic_number%3D%221478%22+or+civic_number%3D%221479%22+or+civic_number%3D%221480%22+or+civic_number%3D%221481%22+or+civic_number%3D%221482%22+or+civic_number%3D%221483%22+or+civic_number%3D%221484%22+or+civic_number%3D%221485%22+or+civic_number%3D%221486%22+or+civic_number%3D%221487%22+or+civic_number%3D%221488%22+or+civic_number%3D%221489%22+or+civic_number%3D%221490%22+or+civic_number%3D%221491%22+or+civic_number%3D%221492%22+or+civic_number%3D%221493%22+or+civic_number%3D%221494%22+or+civic_number%3D%221495%22+or+civic_number%3D%221496%22+or+civic_number%3D%221497%22+or+civic_number%3D%221498%22+or+civic_number%3D%221499%22+or+civic_number%3D%221500%22+or+civic_number%3D%221501%22+or+civic_number%3D%221502%22+or+civic_number%3D%221503%22+or+civic_number%3D%221504%22+or+civic_number%3D%221505%22+or+civic_number%3D%221506%22+or+civic_number%3D%221507%22+or+civic_number%3D%221508%22+or+civic_number%3D%221509%22+or+civic_number%3D%221510%22+or+civic_number%3D%221511%22+or+civic_number%3D%221512%22+or+civic_number%3D%221513%22+or+civic_number%3D%221514%22+or+civic_number%3D%221515%22+or+civic_number%3D%221516%22+or+civic_number%3D%221517%22+or+civic_number%3D%221518%22+or+civic_number%3D%221519%22+or+civic_number%3D%221520%22+or+civic_number%3D%221521%22+or+civic_number%3D%221522%22+or+civic_number%3D%221523%22+or+civic_number%3D%221524%22+or+civic_number%3D%221525%22+or+civic_number%3D%221526%22+or+civic_number%3D%221527%22+or+civic_number%3D%221528%22+or+civic_number%3D%221529%22+or+civic_number%3D%221530%22+or+civic_number%3D%221531%22+or+civic_number%3D%221532%22+or+civic_number%3D%221533%22+or+civic_number%3D%221534%22+or+civic_number%3D%221535%22+or+civic_number%3D%221536%22+or+civic_number%3D%221537%22+or+civic_number%3D%221538%22+or+civic_number%3D%221539%22+or+civic_number%3D%221540%22+or+civic_number%3D%221541%22+or+civic_number%3D%221542%22+or+civic_number%3D%221543%22+or+civic_number%3D%221544%22+or+civic_number%3D%221545%22+or+civic_number%3D%221546%22+or+civic_number%3D%221547%22+or+civic_number%3D%221548%22+or+civic_number%3D%221549%22+or+civic_number%3D%221550%22+or+civic_number%3D%221551%22+or+civic_number%3D%221552%22+or+civic_number%3D%221553%22+or+civic_number%3D%221554%22+or+civic_number%3D%221555%22+or+civic_number%3D%221556%22+or+civic_number%3D%221557%22+or+civic_number%3D%221558%22+or+civic_number%3D%221559%22+or+civic_number%3D%221560%22+or+civic_number%3D%221561%22+or+civic_number%3D%221562%22+or+civic_number%3D%221563%22+or+civic_number%3D%221564%22+or+civic_number%3D%221565%22+or+civic_number%3D%221566%22+or+civic_number%3D%221567%22+or+civic_number%3D%221568%22+or+civic_number%3D%221569%22+or+civic_number%3D%221570%22+or+civic_number%3D%221571%22+or+civic_number%3D%221572%22+or+civic_number%3D%221573%22+or+civic_number%3D%221574%22+or+civic_number%3D%221575%22+or+civic_number%3D%221576%22+or+civic_number%3D%221577%22+or+civic_number%3D%221578%22+or+civic_number%3D%221579%22+or+civic_number%3D%221580%22+or+civic_number%3D%221581%22+or+civic_number%3D%221582%22+or+civic_number%3D%221583%22+or+civic_number%3D%221584%22+or+civic_number%3D%221585%22+or+civic_number%3D%221586%22+or+civic_number%3D%221587%22+or+civic_number%3D%221588%22+or+civic_number%3D%221589%22+or+civic_number%3D%221590%22+or+civic_number%3D%221591%22+or+civic_number%3D%221592%22+or+civic_number%3D%221593%22+or+civic_number%3D%221594%22+or+civic_number%3D%221595%22+or+civic_number%3D%221596%22+or+civic_number%3D%221597%22+or+civic_number%3D%221598%22+or+civic_number%3D%221599%22+or+civic_number%3D%221600%22+or+civic_number%3D%221601%22+or+civic_number%3D%221602%22+or+civic_number%3D%221603%22+or+civic_number%3D%221604%22+or+civic_number%3D%221605%22+or+civic_number%3D%221606%22+or+civic_number%3D%221607%22+or+civic_number%3D%221608%22+or+civic_number%3D%221609%22%29&limit=100&select=civic_number%2Cstd_street%2Cgeo_local_area%2Cgeo_point_2d": {
+   "body": "b40a5ce424590aa2.bin",
+   "content_type": "application/json; charset=utf-8",
+   "status": 200
+  },
+  "GET https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-addresses/records?where=%28std_street%3D%22ABBOTT+ST%22+or+std_street%3D%22ABBOTT+STREET%22%29+and+%28civic_number%3D%221509%22+or+civic_number%3D%22688%22%29&limit=100&select=civic_number%2Cstd_street%2Cgeo_local_area%2Cgeo_point_2d": {
+   "body": "b40a5ce424590aa2.bin",
+   "content_type": "application/json; charset=utf-8",
+   "status": 200
+  },
+  "GET https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-addresses/records?where=%28std_street%3D%22ABBOTT+ST%22+or+std_street%3D%22ABBOTT+STREET%22%29+and+%28civic_number%3D%22588%22+or+civic_number%3D%22589%22+or+civic_number%3D%22590%22+or+civic_number%3D%22591%22+or+civic_number%3D%22592%22+or+civic_number%3D%22593%22+or+civic_number%3D%22594%22+or+civic_number%3D%22595%22+or+civic_number%3D%22596%22+or+civic_number%3D%22597%22+or+civic_number%3D%22598%22+or+civic_number%3D%22599%22+or+civic_number%3D%22600%22+or+civic_number%3D%22601%22+or+civic_number%3D%22602%22+or+civic_number%3D%22603%22+or+civic_number%3D%22604%22+or+civic_number%3D%22605%22+or+civic_number%3D%22606%22+or+civic_number%3D%22607%22+or+civic_number%3D%22608%22+or+civic_number%3D%22609%22+or+civic_number%3D%22610%22+or+civic_number%3D%22611%22+or+civic_number%3D%22612%22+or+civic_number%3D%22613%22+or+civic_number%3D%22614%22+or+civic_number%3D%22615%22+or+civic_number%3D%22616%22+or+civic_number%3D%22617%22+or+civic_number%3D%22618%22+or+civic_number%3D%22619%22+or+civic_number%3D%22620%22+or+civic_number%3D%22621%22+or+civic_number%3D%22622%22+or+civic_number%3D%22623%22+or+civic_number%3D%22624%22+or+civic_number%3D%22625%22+or+civic_number%3D%22626%22+or+civic_number%3D%22627%22+or+civic_number%3D%22628%22+or+civic_number%3D%22629%22+or+civic_number%3D%22630%22+or+civic_number%3D%22631%22+or+civic_number%3D%22632%22+or+civic_number%3D%22633%22+or+civic_number%3D%22634%22+or+civic_number%3D%22635%22+or+civic_number%3D%22636%22+or+civic_number%3D%22637%22+or+civic_number%3D%22638%22+or+civic_number%3D%22639%22+or+civic_number%3D%22640%22+or+civic_number%3D%22641%22+or+civic_number%3D%22642%22+or+civic_number%3D%22643%22+or+civic_number%3D%22644%22+or+civic_number%3D%22645%22+or+civic_number%3D%22646%22+or+civic_number%3D%22647%22+or+civic_number%3D%22648%22+or+civic_number%3D%22649%22+or+civic_number%3D%22650%22+or+civic_number%3D%22651%22+or+civic_number%3D%22652%22+or+civic_number%3D%22653%22+or+civic_number%3D%22654%22+or+civic_number%3D%22655%22+or+civic_number%3D%22656%22+or+civic_number%3D%22657%22+or+civic_number%3D%22658%22+or+civic_number%3D%22659%22+or+civic_number%3D%22660%22+or+civic_number%3D%22661%22+or+civic_number%3D%22662%22+or+civic_number%3D%22663%22+or+civic_number%3D%22664%22+or+civic_number%3D%22665%22+or+civic_number%3D%22666%22+or+civic_number%3D%22667%22+or+civic_number%3D%22668%22+or+civic_number%3D%22669%22+or+civic_number%3D%22670%22+or+civic_number%3D%22671%22+or+civic_number%3D%22672%22+or+civic_number%3D%22673%22+or+civic_number%3D%22674%22+or+civic_number%3D%22675%22+or+civic_number%3D%22676%22+or+civic_number%3D%22677%22+or+civic_number%3D%22678%22+or+civic_number%3D%22679%22+or+civic_number%3D%22680%22+or+civic_number%3D%22681%22+or+civic_number%3D%22682%22+or+civic_number%3D%22683%22+or+civic_number%3D%22684%22+or+civic_number%3D%22685%22+or+civic_number%3D%22686%22+or+civic_number%3D%22687%22+or+civic_number%3D%22688%22+or+civic_number%3D%22689%22+or+civic_number%3D%22690%22+or+civic_number%3D%22691%22+or+civic_number%3D%22692%22+or+civic_number%3D%22693%22+or+civic_number%3D%22694%22+or+civic_number%3D%22695%22+or+civic_number%3D%22696%22+or+civic_number%3D%22697%22+or+civic_number%3D%22698%22+or+civic_number%3D%22699%22+or+civic_number%3D%22700%22+or+civic_number%3D%22701%22+or+civic_number%3D%22702%22+or+civic_number%3D%22703%22+or+civic_number%3D%22704%22+or+civic_number%3D%22705%22+or+civic_number%3D%22706%22+or+civic_number%3D%22707%22+or+civic_number%3D%22708%22+or+civic_number%3D%22709%22+or+civic_number%3D%22710%22+or+civic_number%3D%22711%22+or+civic_number%3D%22712%22+or+civic_number%3D%22713%22+or+civic_number%3D%22714%22+or+civic_number%3D%22715%22+or+civic_number%3D%22716%22+or+civic_number%3D%22717%22+or+civic_number%3D%22718%22+or+civic_number%3D%22719%22+or+civic_number%3D%22720%22+or+civic_number%3D%22721%22+or+civic_number%3D%22722%22+or+civic_number%3D%22723%22+or+civic_number%3D%22724%22+or+civic_number%3D%22725%22+or+civic_number%3D%22726%22+or+civic_number%3D%22727%22+or+civic_number%3D%22728%22+or+civic_number%3D%22729%22+or+civic_number%3D%22730%22+or+civic_number%3D%22731%22+or+civic_number%3D%22732%22+or+civic_number%3D%22733%22+or+civic_number%3D%22734%22+or+civic_number%3D%22735%22+or+civic_number%3D%22736%22+or+civic_number%3D%22737%22+or+civic_number%3D%22738%22+or+civic_number%3D%22739%22+or+civic_number%3D%22740%22+or+civic_number%3D%22741%22+or+civic_number%3D%22742%22+or+civic_number%3D%22743%22+or+civic_number%3D%22744%22+or+civic_number%3D%22745%22+or+civic_number%3D%22746%22+or+civic_number%3D%22747%22+or+civic_number%3D%22748%22+or+civic_number%3D%22749%22+or+civic_number%3D%22750%22+or+civic_number%3D%22751%22+or+civic_number%3D%22752%22+or+civic_number%3D%22753%22+or+civic_number%3D%22754%22+or+civic_number%3D%22755%22+or+civic_number%3D%22756%22+or+civic_number%3D%22757%22+or+civic_number%3D%22758%22+or+civic_number%3D%22759%22+or+civic_number%3D%22760%22+or+civic_number%3D%22761%22+or+civic_number%3D%22762%22+or+civic_number%3D%22763%22+or+civic_number%3D%22764%22+or+civic_number%3D%22765%22+or+civic_number%3D%22766%22+or+civic_number%3D%22767%22+or+civic_number%3D%22768%22+or+civic_number%3D%22769%22+or+civic_number%3D%22770%22+or+civic_number%3D%22771%22+or+civic_number%3D%22772%22+or+civic_number%3D%22773%22+or+civic_number%3D%22774%22+or+civic_number%3D%22775%22+or+civic_number%3D%22776%22+or+civic_number%3D%22777%22+or+civic_number%3D%22778%22+or+civic_number%3D%22779%22+or+civic_number%3D%22780%22+or+civic_number%3D%22781%22+or+civic_number%3D%22782%22+or+civic_number%3D%22783%22+or+civic_number%3D%22784%22+or+civic_number%3D%22785%22+or+civic_number%3D%22786%22+or+civic_number%3D%22787%22+or+civic_number%3D%22788%22%29&limit=100&select=civic_number%2Cstd_street%2Cgeo_local_area%2Cgeo_point_2d": {
+   "body": "3580d08bb807c414.bin",
+   "content_type": "application/json; charset=utf-8",
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261102/AGENDA_pb20261102.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261102/MINUTES_pb_20261102.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261102/index.htm": {
+   "body": "71f0c702ed9e0848.bin",
+   "content_type": "text/html",
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/AGENDA_PB20261130.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/DECISION-Co-locatedRecreationFacility-ReportBack-20261130.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/HIGHLIGHTS-20261130.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/PRESENTATION-ChairsReport-20261130.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/PRESENTATION-Co-locatedRecreationFacility-ReportBack-20261130.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/PRESENTATION-GeneralManagersReport-20261130.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/REPORT-Co-locatedRecreationFacility-ReportBack-20261130.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/REPORT-GeneralManagersReport-20261130.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/REPORT-ParkBoardMeetingDates-Proposed2027Schedule-20261130.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/20261130/index.htm": {
+   "body": "40734ac9fcc3e33b.bin",
+   "content_type": "text/html",
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/2026/index.htm": {
+   "body": "1466a42141140b5b.bin",
+   "content_type": "text/html",
+   "status": 200
+  },
+  "GET https://parkboardmeetings.vancouver.ca/files/BYLAW-ALLParkBylaws-2024.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/council-minutes-and-reports/2026/november/mayors_council_inaugural_public_meeting_agenda_nov_19_2026.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/council-minutes-and-reports/2026/september/mayors_council_agenda_sept_24_2026.pdf": {
+   "content_type": "application/pdf",
+   "stand_in_pdf": true,
+   "status": 200
+  },
+  "GET https://www.translink.ca/about-us/about-translink/mayors-council-on-regional-transportation": {
+   "body": "e94a520b5a750e6d.bin",
+   "content_type": "text/html; charset=utf-8",
+   "status": 200
+  },
+  "GET https://www.vsb.bc.ca/board-policies-and-bylaws": {
+   "body": "b5f15da52a9766fc.bin",
+   "content_type": "text/html;charset=utf-8",
+   "status": 200
+  },
+  "GET https://www.vsb.bc.ca/meeting-agendas-and-minutes": {
+   "body": "24e71323101e8ffe.bin",
+   "content_type": "text/html;charset=utf-8",
+   "status": 200
+  },
+  "POST https://cicmsapi.azurewebsites.net/vsb/_ci/ps {\"Args\": \"{\\\"Path\\\": \\\"mediaLib/5/11117/13475/13498/15189/91578/91580/\\\", \\\"Deep\\\": 1}\", \"Path\": \"MediaLib/BrandingSearch\"}": {
+   "body": "bea7d7fe9f73de03.bin",
+   "content_type": "application/json",
+   "status": 200
+  },
+  "POST https://cicmsapi.azurewebsites.net/vsb/_ci/ps {\"Args\": \"{\\\"Path\\\": \\\"mediaLib/5/11117/13475/13498/15189/91578/\\\", \\\"Deep\\\": 1}\", \"Path\": \"MediaLib/BrandingSearch\"}": {
+   "body": "8aaed3b8638cac5c.bin",
+   "content_type": "application/json",
+   "status": 200
+  },
+  "POST https://cicmsapi.azurewebsites.net/vsb/_ci/ps {\"Args\": \"{\\\"Path\\\": \\\"mediaLib/5/11117/13475/13498/20878/91579/91586/\\\", \\\"Deep\\\": 1}\", \"Path\": \"MediaLib/BrandingSearch\"}": {
+   "body": "152c72f878e4766b.bin",
+   "content_type": "application/json",
+   "status": 200
+  },
+  "POST https://cicmsapi.azurewebsites.net/vsb/_ci/ps {\"Args\": \"{\\\"Path\\\": \\\"mediaLib/5/11117/13475/13498/20878/91579/\\\", \\\"Deep\\\": 1}\", \"Path\": \"MediaLib/BrandingSearch\"}": {
+   "body": "2d439fcdee1f1d70.bin",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "runs": [
+  {
+   "body": "council",
+   "today": "2026-12-02",
+   "window_start": "2026-11-25"
+  },
+  {
+   "body": "parkboard",
+   "today": "2026-12-02",
+   "window_start": "2026-11-01"
+  },
+  {
+   "body": "vsb",
+   "today": "2026-12-02",
+   "window_start": "2026-11-01"
+  },
+  {
+   "body": "metro",
+   "today": "2026-12-02",
+   "window_start": "2026-11-17"
+  },
+  {
+   "body": "translink",
+   "today": "2026-12-02",
+   "window_start": "2026-09-01"
+  }
+ ]
+}

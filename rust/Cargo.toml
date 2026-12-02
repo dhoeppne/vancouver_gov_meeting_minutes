@@ -31,6 +31,7 @@ wreq = { version = "0.16", features = ["cookies", "gzip", "brotli", "deflate", "
 wreq-util = "0.2"
 
 [dev-dependencies]
+sha2 = "0.10"
 tempfile = "3"
 
 [profile.release]

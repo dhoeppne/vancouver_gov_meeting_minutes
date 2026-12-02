@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-made in the shape of covapp's councilMeetingPublic/rss.aspx feed,
+     with the cases scrape.py's discover_council_rss handles. -->
+<rss version="2.0">
+  <channel>
+    <title>Council Meetings</title>
+    <link>https://covapp.vancouver.ca/councilMeetingPublic/</link>
+    <item>
+      <title>Regular Council (Dec 1, 2026 9:30 AM)</title>
+      <link>https://council.vancouver.ca/20261201/regu20261201ag.htm</link>
+    </item>
+    <item>
+      <title><![CDATA[Standing Committee on Policy and Strategic Priorities (Dec 2, 2026 9:30 AM)]]></title>
+      <link> https://council.vancouver.ca/20261202/pspc20261202ag.htm </link>
+    </item>
+    <item>
+      <title>Regular Council - duplicate entry (Dec 1, 2026 9:30 AM)</title>
+      <link>https://council.vancouver.ca/20261201/regu20261201ag.htm</link>
+    </item>
+    <item>
+      <title>Public Hearing - CANCELLED (Dec 3, 2026 6:00 PM)</title>
+      <link>https://council.vancouver.ca/20261203/phea20261203ag.htm</link>
+    </item>
+    <item>
+      <title>In Camera (Dec 2, 2026 1:00 PM)</title>
+      <link>https://council.vancouver.ca/20261202/icre20261202ag.htm</link>
+    </item>
+    <item>
+      <title>Special Council (Business Licence Hearing) (Dec 8, 2026 9:30 AM)</title>
+      <link>https://council.vancouver.ca/20261208/BLHE20261208ag.pdf</link>
+    </item>
+    <item>
+      <title>(Dec 9, 2026 9:30 AM)</title>
+      <link>https://council.vancouver.ca/20261209/inau20261209ag.htm</link>
+    </item>
+    <item>
+      <title>Regular Council &amp; Hearing (2027 budget)</title>
+      <link>https://council.vancouver.ca/20261210/regu20261210ag.htm</link>
+    </item>
+    <item>
+      <title>Too late (Jan 20, 2027 9:30 AM)</title>
+      <link>https://council.vancouver.ca/20270120/regu20270120ag.htm</link>
+    </item>
+    <item>
+      <title>Bad date (Feb 30, 2026)</title>
+      <link>https://council.vancouver.ca/20260230/regu20260230ag.htm</link>
+    </item>
+    <item>
+      <title>No agenda link</title>
+      <link>https://council.vancouver.ca/</link>
+    </item>
+  </channel>
+</rss>
