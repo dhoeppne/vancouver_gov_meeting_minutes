@@ -31,7 +31,8 @@ It writes the same archive, byte for byte; `rust/parity/` holds the proof.
   unmounted share never fills the local disk.
 - Times are UTC in the container, as on the host today.
 
-Run commands from the Arcane project directory.
+Run commands from the Arcane project directory,
+`/home/david/projects/<project>/` on Hyperion.
 
 | Task | Command |
 |---|---|
@@ -44,10 +45,12 @@ Run commands from the Arcane project directory.
 
 ## 1. Build the image
 
-Hyperion has Docker but no Rust. Build on the host from a checkout:
+Hyperion has Docker but no Rust. Build on the host from its own clone of
+`main`, not the checkout the systemd unit runs from:
 
 ```bash
-cd /home/david/tasks/vancouver_gov_meeting_minutes   # after the PR is merged and pulled
+git clone https://github.com/dhoeppne/vancouver_gov_meeting_minutes.git /home/david/src/vancouver_gov_meeting_minutes
+cd /home/david/src/vancouver_gov_meeting_minutes
 rust/build.sh            # prints "built vancouver-scrape:<commit>"
 ```
 
@@ -77,7 +80,7 @@ The shadow scrapes a private copy at the same time as the live Python run.
    | `SCRAPER_STATE_DIR` | `/home/david/scraper-shadow/state` |
    | `LIVE_DATA_DIR` | `/mnt/hyperion_share_fast/vancouver_meeting_reports` |
    | `REPORT_DIR` | `/home/david/scraper-shadow/reports` |
-   | `PARITY_SCRIPTS_DIR` | `/home/david/tasks/vancouver_gov_meeting_minutes/rust/parity` |
+   | `PARITY_SCRIPTS_DIR` | `/home/david/src/vancouver_gov_meeting_minutes/rust/parity` |
 
 3. Deploy. Both services turn healthy within a minute.
 4. Each morning read `/home/david/scraper-shadow/reports/<date>.txt`. A clean
@@ -101,11 +104,15 @@ Then point the project at the live archive. In Arcane, on
 |---|---|
 | `VANCOUVER_DATA_DIR` | `/mnt/hyperion_share_fast/vancouver_meeting_reports` |
 | `VANCOUVER_LOG_DIR` | `/home/david/vancouver_scraper/logs` |
-| `SCRAPER_STATE_DIR` | `/srv/agents/state/vancouver-scrape` (create it, owned by 1000) |
+| `SCRAPER_STATE_DIR` | `/srv/agents/state/vancouver-scrape` |
+
+Create the state dir first: `mkdir -m 700 /srv/agents/state/vancouver-scrape`.
+The nightly restic backup covers `/srv/agents`.
 
 Deploy, then run one scrape by hand and check it:
 
 ```bash
+cd /home/david/projects/vancouver-scrape
 docker compose run --rm scraper --once
 cat /srv/agents/state/vancouver-scrape/last_run.json   # exit_code 0
 ```
@@ -123,6 +130,7 @@ the Rust one wrote.
 
 ## 5. Upgrade
 
-Pull, `rust/build.sh`, set the new tag in `SCRAPER_IMAGE`, redeploy. Run the
+`git pull` in the build clone, `rust/build.sh`, set the new tag in
+`SCRAPER_IMAGE`, redeploy. Run the
 parity harness (`rust/parity/run.sh all`) first when a change touches text
 extraction, HTML parsing or the manifest.
