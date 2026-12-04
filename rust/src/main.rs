@@ -170,11 +170,14 @@ fn run_once(args: &Args) -> u8 {
     }
 
     let started = Utc::now();
-    if let Some(p) = status_path() {
+    // A dry run changes nothing, so it must not pass for a real run: it would
+    // satisfy the healthcheck and cancel the scheduler's catch-up.
+    let status = if args.dry_run { None } else { status_path() };
+    if let Some(p) = &status {
         let mut prev = read_json(&p).unwrap_or(json!({}));
         prev["state"] = json!("running");
         prev["started_at"] = json!(started.to_rfc3339());
-        write_json(&p, &prev);
+        write_json(p, &prev);
     }
 
     if !args.dry_run {
@@ -227,17 +230,16 @@ fn run_once(args: &Args) -> u8 {
     info!("{summary}");
     let code = if results.iter().all(|(_, c)| c.is_none()) { 1 } else { 0 };
 
-    if let Some(p) = status_path() {
+    if let Some(p) = &status {
         let bodies: serde_json::Map<String, Value> =
             results.iter().map(|(n, c)| (n.clone(), json!(if c.is_some() { "ok" } else { "failed" }))).collect();
         write_json(
-            &p,
+            p,
             &json!({
                 "state": "finished",
                 "started_at": started.to_rfc3339(),
                 "finished_at": Utc::now().to_rfc3339(),
                 "exit_code": code,
-                "dry_run": args.dry_run,
                 "bodies": bodies,
                 "summary": summary,
             }),

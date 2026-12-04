@@ -27,6 +27,7 @@ It writes the same archive, byte for byte; `rust/parity/` holds the proof.
 - A run is killed after `SCRAPE_TIMEOUT_HOURS`, like `TimeoutStartSec=3600`.
 - Each run writes `last_run.json` in `SCRAPER_STATE_DIR`: start, end, exit
   code, the result per body and the summary line.
+  A dry run does not write it, so it never counts as a run.
 - The healthcheck fails when the last run exited non-zero, or started more
   than `HEALTH_MAX_AGE_HOURS` ago. Before the first run it passes for that
   long after start-up. A run still in progress counts as healthy.
