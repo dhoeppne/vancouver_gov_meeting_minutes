@@ -1,7 +1,7 @@
 # Vancouver meeting scraper (Rust), as an Arcane project.
 #
-# One long-running service. It scrapes once a day at SCRAPE_AT_UTC, each
-# run in a fresh child process, and stays idle in between.
+# One long-running service. It scrapes once a day at SCRAPE_AT, local time in
+# SCRAPE_TZ, each run in a fresh child process, and stays idle in between.
 #   Run now:     docker compose run --rm scraper --once
 #   Dry run:     docker compose run --rm scraper --once --dry-run
 #   Last run:    cat "$SCRAPER_STATE_DIR/last_run.json"
@@ -26,7 +26,8 @@ services:
       VANCOUVER_LOG_DIR: ${VANCOUVER_LOG_DIR}
       VANCOUVER_STATUS_FILE: /state/last_run.json
       VANCOUVER_LOCK_FILE: /state/scrape.lock
-      SCRAPE_AT_UTC: ${SCRAPE_AT_UTC}
+      SCRAPE_AT: ${SCRAPE_AT}
+      SCRAPE_TZ: ${SCRAPE_TZ}
       SCRAPE_CATCH_UP: ${SCRAPE_CATCH_UP}
       SCRAPE_TIMEOUT_HOURS: ${SCRAPE_TIMEOUT_HOURS}
       HEALTH_MAX_AGE_HOURS: ${HEALTH_MAX_AGE_HOURS}

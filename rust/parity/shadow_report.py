@@ -2,8 +2,8 @@
 
     python shadow_report.py LIVE SHADOW REPORT_DIR
 
-Runs forever. Each day at REPORT_AT_UTC (HH:MM, default 10:30, after both
-scrapes are done) it diffs LIVE, written by the Python scraper, against
+Runs forever. Each day at REPORT_AT (HH:MM local time in REPORT_TZ, default
+03:30 America/Vancouver, an hour after both scrapes start) it diffs LIVE, written by the Python scraper, against
 SHADOW, written by the Rust one, with diff_trees.py. The report goes to
 REPORT_DIR/<date>.txt and .json; REPORT_DIR/latest.json names the last.
 `--once` writes one report now and exits. `--healthcheck` exits 0 when
@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import time
+import zoneinfo
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -55,6 +56,21 @@ def healthcheck(out: Path) -> int:
     return 0 if dt.datetime.now(dt.timezone.utc) - at < dt.timedelta(hours=26) else 1
 
 
+def next_slot(now: dt.datetime, at: dt.time, tz: zoneinfo.ZoneInfo) -> dt.datetime:
+    """The first daily slot after `now`, in UTC.
+
+    A local time that does not exist (spring forward) is read with the offset
+    before the jump, and one that happens twice (fall back) is the first
+    occurrence, so each local date has one slot. PEP 495, fold=0.
+    """
+    day = now.astimezone(tz).date() - dt.timedelta(days=1)
+    while True:
+        slot = dt.datetime.combine(day, at, tzinfo=tz).astimezone(dt.timezone.utc)
+        if slot > now:
+            return slot
+        day += dt.timedelta(days=1)
+
+
 def main() -> int:
     live, shadow, out = (Path(a) for a in sys.argv[1:4])
     if "--healthcheck" in sys.argv:
@@ -62,13 +78,11 @@ def main() -> int:
     if "--once" in sys.argv:
         return report(live, shadow, out)
     STARTED.write_text(dt.datetime.now(dt.timezone.utc).isoformat())
-    at = dt.time.fromisoformat(os.environ.get("REPORT_AT_UTC") or "10:30")
+    at = dt.time.fromisoformat(os.environ.get("REPORT_AT") or "03:30")
+    tz = zoneinfo.ZoneInfo(os.environ.get("REPORT_TZ") or "America/Vancouver")
     while True:
-        now = dt.datetime.now(dt.timezone.utc)
-        nxt = dt.datetime.combine(now.date(), at, tzinfo=dt.timezone.utc)
-        if nxt <= now:
-            nxt += dt.timedelta(days=1)
-        print(f"next shadow report at {nxt:%Y-%m-%d %H:%M} UTC", flush=True)
+        nxt = next_slot(dt.datetime.now(dt.timezone.utc), at, tz)
+        print(f"next shadow report at {nxt.astimezone(tz):%Y-%m-%d %H:%M %Z} ({nxt:%H:%M} UTC)", flush=True)
         while dt.datetime.now(dt.timezone.utc) < nxt:
             time.sleep(min(60.0, (nxt - dt.datetime.now(dt.timezone.utc)).total_seconds() + 0.5))
         try:

@@ -7,7 +7,7 @@ A nightly scraper of meeting documents for Vancouver's government bodies:
 ## How it works
 
 ```
-┌─ Hyperion, nightly 09:30 UTC ─────────────────────────────────────┐
+┌─ Hyperion, nightly 02:30 Vancouver time ──────────────────────────┐
 │ scripts/scrape.py                                                 │
 │   · discovers + downloads agendas, minutes and attachments        │
 │   · downloads every cited bylaw/policy                            │
@@ -99,6 +99,12 @@ cargo run --release -- --dry-run --body parkboard
 
 Every constant of the Python scraper is a default that a `VANCOUVER_*`
 variable can override; `deploy/.env.example` lists them.
+
+The built-in schedule matches the systemd timer. `SCRAPE_AT=02:30` and
+`SCRAPE_TZ=America/Vancouver` mean 02:30 local time, so the UTC hour follows
+the zone's clock changes. A time skipped by a spring-forward runs once, just
+after the jump. A time repeated by a fall-back runs once, at its first
+occurrence. The binary embeds the tz database, because the image has none.
 `rust/parity/run.sh` runs both scrapers side by side on two copies of the
 archive and diffs the results.
 

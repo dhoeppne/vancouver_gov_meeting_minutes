@@ -3,21 +3,22 @@
 //!
 //! With no mode flag (or `--once`) it runs one scrape, exactly like
 //! `scripts/scrape.py`. `--schedule` stays up and starts one scrape a day
-//! at SCRAPE_AT_UTC, each in a fresh child process. `--healthcheck` exits
+//! at SCRAPE_AT local time in SCRAPE_TZ, each in a fresh child process. `--healthcheck` exits
 //! 0 when the last run went well, for Docker's HEALTHCHECK.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{Duration as StdDuration, Instant};
 
-use anyhow::{anyhow, Context, Result};
-use chrono::{DateTime, NaiveDate, NaiveTime, Utc};
+use anyhow::{anyhow, Result};
+use chrono::{DateTime, NaiveDate, Utc};
 use clap::Parser;
 use serde_json::{json, Value};
 
 use vancouver_scrape::config::Config;
 use vancouver_scrape::http::Fetcher;
 use vancouver_scrape::places::LocalAreas;
+use vancouver_scrape::schedule::{Schedule, DEFAULT_AT, DEFAULT_TZ};
 use vancouver_scrape::scrape::{self, Ctx, BODIES, DEFAULT_DATA_DIR};
 use vancouver_scrape::{error, info, pyfmt, warning};
 
@@ -42,7 +43,8 @@ struct Args {
     /// run one scrape now and exit (the default)
     #[arg(long, conflicts_with_all = ["schedule", "healthcheck"])]
     once: bool,
-    /// stay up and scrape daily at $SCRAPE_AT_UTC (HH:MM, default 09:30)
+    /// stay up and scrape daily at $SCRAPE_AT (HH:MM, default 02:30) in
+    /// $SCRAPE_TZ (default America/Vancouver)
     #[arg(long, conflicts_with = "healthcheck")]
     schedule: bool,
     /// exit 0 if the last run succeeded recently, else 1
@@ -248,19 +250,10 @@ fn panic_text(p: &Box<dyn std::any::Any + Send>) -> String {
     p.downcast_ref::<String>().cloned().or_else(|| p.downcast_ref::<&str>().map(|s| s.to_string())).unwrap_or_default()
 }
 
-fn scrape_at() -> Result<NaiveTime> {
-    let raw = env_nonempty("SCRAPE_AT_UTC").unwrap_or("09:30".into());
-    NaiveTime::parse_from_str(raw.trim(), "%H:%M").with_context(|| format!("SCRAPE_AT_UTC={raw:?} is not HH:MM"))
-}
-
-/// The next time of day `at` (UTC) strictly after `now`.
-fn next_slot(now: DateTime<Utc>, at: NaiveTime) -> DateTime<Utc> {
-    let today = now.date_naive().and_time(at).and_utc();
-    if today > now {
-        today
-    } else {
-        today + chrono::Duration::days(1)
-    }
+fn schedule_from_env() -> Result<Schedule> {
+    let at = env_nonempty("SCRAPE_AT").unwrap_or(DEFAULT_AT.into());
+    let tz = env_nonempty("SCRAPE_TZ").unwrap_or(DEFAULT_TZ.into());
+    Schedule::parse(&at, &tz)
 }
 
 fn hours_var(name: &str, default: f64) -> f64 {
@@ -302,37 +295,45 @@ fn run_child(args: &Args) -> Result<i32> {
 }
 
 fn schedule(args: &Args) -> Result<()> {
-    let at = scrape_at()?;
+    let sched = schedule_from_env()?;
+    if env_nonempty("SCRAPE_AT_UTC").is_some() {
+        warning!("scheduler: SCRAPE_AT_UTC is no longer read; set SCRAPE_AT and SCRAPE_TZ");
+    }
     let state = status_path().ok_or_else(|| {
         anyhow!("--schedule needs VANCOUVER_STATUS_FILE, so the healthcheck and catch-up can read the last run")
     })?;
     let beat = state.with_file_name("scheduler.json");
     let started = Utc::now();
-    let at_s = at.format("%H:%M").to_string();
-    write_json(&beat, &json!({"started_at": started.to_rfc3339(), "scrape_at_utc": at_s}));
+    let at_s = sched.at_hhmm();
+    let tz_s = sched.tz_name();
+    write_json(&beat, &json!({"started_at": started.to_rfc3339(), "scrape_at": at_s, "scrape_tz": tz_s}));
     // Like the systemd timer's Persistent=true: a missed slot runs at start.
     let last_start = read_json(&state)
         .and_then(|v| v["started_at"].as_str().and_then(|s| DateTime::parse_from_rfc3339(s).ok()))
         .map(|d| d.with_timezone(&Utc));
-    let previous_slot = next_slot(started, at) - chrono::Duration::days(1);
     let catch_up = env_nonempty("SCRAPE_CATCH_UP").map(|v| v != "false" && v != "0").unwrap_or(true);
-    let mut run_now = catch_up && last_start.is_some_and(|t| t < previous_slot);
+    let mut missed = if catch_up { sched.missed_slot(last_start, started) } else { None };
     loop {
-        if run_now {
-            info!("scheduler: the {} run was missed; running now", previous_slot.format("%Y-%m-%d %H:%M UTC"));
+        if let Some(slot) = missed.take() {
+            info!("scheduler: the {} run was missed; running now", sched.show(slot));
         } else {
-            let next = next_slot(Utc::now(), at);
-            info!("scheduler: next scrape at {}", next.format("%Y-%m-%d %H:%M UTC"));
+            let next = sched.next_after(Utc::now());
+            info!("scheduler: next scrape at {} ({} UTC)", sched.show(next), next.format("%Y-%m-%d %H:%M"));
             write_json(
                 &beat,
-                &json!({"started_at": started.to_rfc3339(), "scrape_at_utc": at_s, "next_run": next.to_rfc3339()}),
+                &json!({
+                    "started_at": started.to_rfc3339(),
+                    "scrape_at": at_s,
+                    "scrape_tz": tz_s,
+                    "next_run": next.to_rfc3339(),
+                    "next_run_local": sched.local_rfc3339(next),
+                }),
             );
             while Utc::now() < next {
                 let left = (next - Utc::now()).to_std().unwrap_or_default();
                 std::thread::sleep(left.min(StdDuration::from_secs(60)));
             }
         }
-        run_now = false;
         match run_child(args) {
             Ok(code) => info!("scheduler: scrape exited with {code}"),
             Err(e) => error!("scheduler: cannot start the scrape: {e:?}"),
@@ -388,18 +389,4 @@ fn main() -> ExitCode {
         return ExitCode::SUCCESS;
     }
     ExitCode::from(run_once(&args))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn next_slot_rolls_to_tomorrow() {
-        let at = NaiveTime::from_hms_opt(9, 30, 0).unwrap();
-        let before = DateTime::parse_from_rfc3339("2026-12-02T08:00:00Z").unwrap().with_timezone(&Utc);
-        let after = DateTime::parse_from_rfc3339("2026-12-02T09:30:00Z").unwrap().with_timezone(&Utc);
-        assert_eq!(next_slot(before, at).to_rfc3339(), "2026-12-02T09:30:00+00:00");
-        assert_eq!(next_slot(after, at).to_rfc3339(), "2026-12-03T09:30:00+00:00");
-    }
 }

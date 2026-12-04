@@ -2,8 +2,8 @@
 #
 # The scraper writes a private copy of the archive (VANCOUVER_DATA_DIR,
 # seeded once from the live archive) at the same time as the Python
-# scraper writes the live one. Each day at REPORT_AT_UTC, `report` diffs
-# the live archive (read-only) against the copy, into REPORT_DIR.
+# scraper writes the live one. Each day at REPORT_AT, local time in REPORT_TZ,
+# `report` diffs the live archive (read-only) against the copy, into REPORT_DIR.
 # The scraper service is the one of ../compose.yaml; keep the two equal.
 services:
   scraper:
@@ -21,7 +21,8 @@ services:
       VANCOUVER_LOG_DIR: ${VANCOUVER_LOG_DIR}
       VANCOUVER_STATUS_FILE: /state/last_run.json
       VANCOUVER_LOCK_FILE: /state/scrape.lock
-      SCRAPE_AT_UTC: ${SCRAPE_AT_UTC}
+      SCRAPE_AT: ${SCRAPE_AT}
+      SCRAPE_TZ: ${SCRAPE_TZ}
       SCRAPE_CATCH_UP: ${SCRAPE_CATCH_UP}
       SCRAPE_TIMEOUT_HOURS: ${SCRAPE_TIMEOUT_HOURS}
       HEALTH_MAX_AGE_HOURS: ${HEALTH_MAX_AGE_HOURS}
@@ -75,7 +76,8 @@ services:
       - /tmp
     mem_limit: 1g
     environment:
-      REPORT_AT_UTC: ${REPORT_AT_UTC}
+      REPORT_AT: ${REPORT_AT}
+      REPORT_TZ: ${REPORT_TZ}
       PYTHONDONTWRITEBYTECODE: "1"
     volumes:
       - type: bind

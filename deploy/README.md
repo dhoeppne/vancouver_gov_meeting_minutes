@@ -13,8 +13,15 @@ It writes the same archive, byte for byte; `rust/parity/` holds the proof.
 
 ## How the service runs
 
-- `vancouver-scrape --schedule` stays up. Each day at `SCRAPE_AT_UTC` it runs
-  one scrape in a fresh child process, like the old oneshot unit.
+- `vancouver-scrape --schedule` stays up. Each day at `SCRAPE_AT` (local time
+  in `SCRAPE_TZ`) it runs one scrape in a fresh child process, like the old
+  oneshot unit. The default is `02:30` `America/Vancouver`, the timer's
+  `OnCalendar=*-*-* 02:30:00 America/Vancouver`.
+- The slot follows the zone's clock. A time skipped by a spring-forward runs
+  once, just after the jump. A time repeated by a fall-back runs once, at its
+  first occurrence. The binary embeds the tz database; the image has none.
+- That database is fixed at build time. After a tzdata change, rebuild the
+  image. `scheduler.json` in the state dir shows the next run, UTC and local.
 - A slot missed while the container was down runs at start-up
   (`SCRAPE_CATCH_UP`), like the timer's `Persistent=true`.
 - A run is killed after `SCRAPE_TIMEOUT_HOURS`, like `TimeoutStartSec=3600`.
@@ -29,7 +36,7 @@ It writes the same archive, byte for byte; `rust/parity/` holds the proof.
   today's owner. The archive and logs are mounted at their host paths.
 - A missing host path fails the start (`create_host_path: false`), so an
   unmounted share never fills the local disk.
-- Times are UTC in the container, as on the host today.
+- The container clock is UTC, as on the host today. Logs and `last_run.json` are UTC.
 
 Run commands from the Arcane project directory,
 `/home/david/projects/<project>/` on Hyperion.
@@ -59,9 +66,9 @@ Put that tag in `SCRAPER_IMAGE`. There are no secrets to generate.
 ## 2. Shadow project
 
 The shadow scrapes a private copy at the same time as the live Python run.
-`report` diffs the two each day at `REPORT_AT_UTC`.
+`report` diffs the two each day at `REPORT_AT`, local time in `REPORT_TZ`.
 
-1. Seed the copy right after a live run (after 09:40 UTC):
+1. Seed the copy right after a live run (after 02:40 Vancouver time):
 
    ```bash
    mkdir -p /home/david/scraper-shadow/{archive,logs,state,reports}
