@@ -1,8 +1,7 @@
 """Load the pipeline's .env into os.environ for standalone script runs.
 
-When scripts are launched by nightly.sh the environment is already set. This
-helper lets you also run scrape.py / send_email.py directly without sourcing
-.env first. The file is parsed by real bash (so inline comments and quotes work
+This helper lets you run scrape.py directly without sourcing .env first.
+The file is parsed by real bash (so inline comments and quotes work
 exactly as in a shell), and values already present in the environment always
 win — explicit env vars and CLI flags are never overridden.
 

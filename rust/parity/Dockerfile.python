@@ -1,0 +1,11 @@
+# The production Python scraper, frozen for the parity harness.
+# Same interpreter and library versions as the venv on Hyperion
+# (Python 3.14.4; see requirements-python.txt).
+FROM python:3.14.4-slim-trixie@sha256:2ca02f32b4d9d893863367ce07ec1972819f476dd38d8612f2a9cb6a41cbb727
+COPY rust/parity/requirements-python.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+WORKDIR /app
+COPY scripts/ scripts/
+COPY rust/parity/*.py /parity/
+USER 1000:1000
+ENTRYPOINT ["python", "scripts/scrape.py"]

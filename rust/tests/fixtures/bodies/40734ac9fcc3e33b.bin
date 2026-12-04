@@ -1,0 +1,420 @@
+<!DOCTYPE HTML>
+<html lang="en"><!-- InstanceBegin template="/Templates/boardmeetings_fixedwidth.dwt" codeOutsideHTMLIsLocked="true" -->
+<!-- DW6 -->
+<head>
+<meta charset="UTF-8">
+
+<!-- InstanceBeginEditable name="title" --><link href="../../images/pbicon.ico" rel="shortcut icon">
+<title>Park Board Meeting Agenda - November 30, 2026 | City of Vancouver </title>
+<meta name="Keywords" content="vancouver, british columbia, bc, canada, parks, park, recreation, rec, board, meeting, agenda">
+<meta name="DC.Creator" content="Victoria Tyers">
+<meta name="DC.Coverage" content="9999-12-31">
+<meta name="DC.Publisher" content="Parks, Board">
+<meta name="DC.Date" content="2008-04-28">
+<meta name="DC.Description" content="The Vancouver Board of Parks and Recreation maintains and enhances the quality of life of all citizens of Vancouver by ensuring the provision of park and recreation facilities.">
+<meta name="DC.Type" content="text">
+<meta name="DC.Format" content="html">
+<meta name="DC.Language" content="en">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<style type="text/css">
+<!--
+.style4 {
+  font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+-->
+</style>
+<!-- InstanceEndEditable -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="DC.Type" content="text">
+<meta name="DC.Format" content="html">
+<meta name="DC.Language" content="en">
+<link rel="icon" href="/images/pbicon.ico" type="image/x-icon" />
+<link rel="shortcut icon" href="/images/pbicon.ico" type="image/x-icon" />
+<link rel="stylesheet" href="/stylesheets/inside_fixedwidth.css?v20230913" type="text/css">
+<link rel="stylesheet" href="/stylesheets/leftmenu.css?v20230329" type="text/css">
+<link rel="stylesheet" href="/stylesheets/jquery-ui.css" type="text/css">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.1/css/all.css" integrity="sha384-vp86vTRFVJgpjF9jiIGPEEqYqlDwgyBgEF109VFjmqGmIY/Y4HV4d3Gp2irVfcrp" crossorigin="anonymous"/>
+<link href="//fonts.googleapis.com/css?family=Noto+Sans:400,500,700" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" id="cssGrid" href="https://vancouver.ca/resources/global/v6/css/grid.css" />
+<link rel="stylesheet" id="cssLayout" href="https://vancouver.ca/resources/global/v6/css/layout.css" />
+<link rel="stylesheet" id="cssControls" href="https://vancouver.ca/resources/global/v6/css/controls.css" />
+
+<!-- <link id="bscss" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous"/> -->
+<!-- <script id="bsjs" src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script> -->
+
+<!--[if !(IE)]><!-->
+<!--link id="bscss" rel="stylesheet" href="/stylesheets/bootstrap.min.css"/>
+<script id="bsjs" src="/js/bootstrap.bundle.min.js"></script//-->
+<!--<![endif]-->
+<!--[if IE]>
+  <link rel="stylesheet" type="text/css" href="/stylesheets/ie-only.css" />
+<![endif]-->
+
+<link id="bscss" rel="stylesheet" href="/stylesheets/bootstrap-basic.css"/>
+
+	
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/printable-fixedwidth.js"></script>
+<script type="text/javascript" src="/js/popupwindow.js"></script>
+<script type="text/javascript" src="/js/copyright.js"></script>
+<script type="text/javascript" src="/js/mm_scripts.js"></script>
+<script type="text/javascript" src="/js/formvalidation.js"></script>
+<script type="text/javascript" src="/js/checkannc.js"></script>
+<script type="text/javascript" src="/js/quicksearch.js"></script>
+
+<script language="JavaScript">
+$( document ).ready(function() {
+	$('.copyRightFooterYear').text( (new Date).getFullYear() );
+	
+	$("#qt").on("focus", function(){
+		if ($("#qt").val() == "Search")
+			$("#qt").val("");
+	});
+});
+</script>
+<!-- InstanceBeginEditable name="head" -->
+<style type="text/css">
+<!--
+.style7 {
+  font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.style23 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+.style27 {color: #333333}
+.style32 {font-family: Verdana, Arial, Helvetica, sans-serif}
+.style37 {
+  color: #000000;
+  font-size: 16px;
+  font-weight: bold;
+}
+.style54 {
+  font-size: 13px;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+}
+.style65 {font-weight: bold}
+.style68 {font-size: 11px}
+.style70 {
+  color: #666666
+}
+.style71 {font-family: Verdana, Arial, Helvetica, sans-serif; color: #000000; }
+.style72 {font-size: 16px}
+.style76 {font-size: 13px}
+.style78 {
+  background-color: #FFFFFF;
+  color: #BB0000;
+}
+.style81 {color: #000000}
+-->
+</style>
+<!-- InstanceEndEditable -->
+<!-- Google Tag Manager -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M256FH" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-M256FH');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body onload="windowPopSetup(); ">
+<div id="glove"> <a name="top" id="top"></a>
+  <header class="cov-header">
+  	<div class="container-fluid nav-cov-logo"  style="display: block;">
+      <div class="skip-links container">
+      <a href="#printReady" class="sr-only sr-only-focusable skip-links">Skip navigation</a>
+   	  </div>
+      <nav class="container" >
+      <a href="https://vancouver.ca" class="cov-logo"> <img src="https://vancouver.ca/resources/images/cov-city-emblem-mini.png" alt="City of Vancouver" /> vancouver.ca </a>
+      <a href="https://vancouver.ca/your-government/vancouver-board-of-parks-and-recreation.aspx" class="cov-logo"> <img src="https://vancouver.ca/resources/images/cov-parkboard-logo-mini.png" alt="Park Board" /> Park Board </a>
+      </nav>
+  	</div>
+  <div class="container-fluid nav-app-logo">
+  <!--<div id="headerContainer">-->
+      <nav class="container navbar navbar-expand-md navbar-light">
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#basic-navbar-nav" aria-controls="basic-navbar-nav" aria-label="Toggle navigation" aria-expanded="false" id="menu-icon1"><span class="navbar-toggler-icon"></span></button>
+      <div class="cov-logo-blue-block"> 
+		  <!--img class="cov-print-logo" src="https://vancouver.ca/images/cov/cov-print-logo.png" alt="City Of Vancouver home page" />
+		  <a href="https://vancouver.ca" class="cov-logo-blue"> <img class="cov-white-logo" src="https://vancouver.ca/images/cov/ui/citylogo.png" alt="City Of Vancouver home page" /> </a> 
+		  <a href="//vancouver.ca/your-government/vancouver-board-of-parks-and-recreation.aspx"><img class="parkLogo"  src="/images/park-board-logo-white.png" alt="Park Board home page"></a//-->
+		  <a href="/index.htm" class="cov-title-blue"><span class="nav-app-title display-1">Vancouver Board of Parks and Recreation</span></a></div>
+      <div class="navbar-collapse collapse" id="basic-navbar-nav">
+        <ul class="navbar-nav" style="margin-bottom: 0">
+              <li class="nav-item"><a class="nav-link" href="/index.htm">Board Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="//vancouver.ca/your-government/vancouver-board-of-parks-and-recreation.aspx">About the Park Board</a></li>
+              <li class="nav-item"><a class="nav-link" href="//vancouver.ca/your-government/park-board-commissioners.aspx">Current Commissioners</a></li>
+              <li class="nav-item"><a class="nav-link" href="/pastcommissioners.htm">Past Commissioners</a></li>
+              <li class="nav-item"><a class="nav-link" href="/delegations.htm">Communicate with the Board</a></li>
+			  <li class="nav-item"><a class="nav-link" href="/2026/index.htm">2026 Meetings</a></li>
+			  <li class="nav-item"><a class="nav-link" href="/2025/index.htm">2025 Meetings</a></li>
+			  <li class="nav-item"><a class="nav-link" href="/2024/index.htm">2024 Meetings</a></li>  
+			  <li class="nav-item"><a class="nav-link" href="/2023/index.htm">2023 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2022/index.htm">2022 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2021/index.htm">2021 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2020/index.htm">2020 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2019/index.htm">2019 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2018/index.htm">2018 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2017/index.htm">2017 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2016/index.htm">2016 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2015/index.htm">2015 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2014/index.htm">2014 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2013/index.htm">2013 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2012/index.htm">2012 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2011/index.htm">2011 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2010/index.htm">2010 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2009/index.htm">2009 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2008/index.htm">2008 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2007/index.htm">2007 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2006/index.htm">2006 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2005/index.htm">2005 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2004/index.htm">2004 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2003/index.htm">2003 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2002/index.htm">2002 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2001/index.htm">2001 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/2000/index.htm">2000 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1999/index.htm">1999 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1998/index.htm">1998 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1997/index.htm">1997 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1996/index.htm">1996 Meetings</a></li>
+              <li class="nav-item"><a class="nav-link" href="/1995/index.htm">1995 Meetings</a></li>
+              <li class="line">&nbsp; </li>
+          </ul>
+      </div>
+	  </nav>
+    </div>
+  </header>
+      <!--<h1>Vancouver Board of Parks and Recreation</h1>-->
+      <div id="searchbox">
+        <input type="text" maxlength="18" style="width:110px; font-family:Arial; font-size:10px" id="qt1" onfocus="this.value=''" onkeypress="qtkp(event)">
+        &nbsp;&nbsp;<a href="javascript:void(doquery('qt1'))">Search</a></div>
+      <!--
+  <a href="../search/index.htm"><img src="../images/a-z.gif" style="float:right; margin-right: 10px; margin-top: 7px;" alt="A-Z Index"></a>
+  <a href="javascript:void(printContent())"><img src="../images/printericon.gif" style="float:right; margin-right: 5px; margin-top: 7px;" alt="" title="Printable page"></a>
+  <a href="http://www.twitter.com/ParkBoard" target="_blank"><img src="../images/icon_twitter.gif" style="float:right; margin-right: 5px; margin-top: 7px;" alt="" title="Follow us on Twitter"></a>
+  <a href="http://www.facebook.com/parkboard" target="_blank"><img src="../images/icon_facebook.gif" style="float:right; margin-right: 5px; margin-top: 7px;" alt="" title="Find us on Facebook"></a>
+//--> 
+	  
+      <div style="clear:both;"></div>
+  <div id="bodyContainer">
+    <div class="container">
+      <div class="row">
+        <div class="container-content"><!--<div class="col-sm-4 leftcol">--><!-- LEFT SIDE MENU -->
+          <div id="leftmenu">
+            <ul style="margin-bottom: 0">
+              <li class="head"><a href="/index.htm">Board Meetings</a></li>
+              <li class="line">&nbsp;</li>
+              <li><a href="//vancouver.ca/your-government/vancouver-board-of-parks-and-recreation.aspx">About the Park Board</a></li>
+              <li><a href="//vancouver.ca/your-government/park-board-commissioners.aspx">Current Commissioners</a></li>
+              <li><a href="/pastcommissioners.htm">Past Commissioners</a></li>
+              <li><a href="/delegations.htm">Communicate with the Board</a></li>
+              <li class="line">&nbsp;</li>
+			  <li><a href="/2026/index.htm">2026 Meetings</a></li>
+			  <li><a href="/2025/index.htm">2025 Meetings</a></li>
+			  <li><a href="/2024/index.htm">2024 Meetings</a></li>
+			  <li><a href="/2023/index.htm">2023 Meetings</a></li>
+              <li><a href="/2022/index.htm">2022 Meetings</a></li>
+              <li><a href="/2021/index.htm">2021 Meetings</a></li>
+              <li><a href="/2020/index.htm">2020 Meetings</a></li>
+              <li><a href="/2019/index.htm">2019 Meetings</a></li>
+              <li><a href="/2018/index.htm">2018 Meetings</a></li>
+              <li><a href="/2017/index.htm">2017 Meetings</a></li>
+              <li><a href="/2016/index.htm">2016 Meetings</a></li>
+              <li><a href="/2015/index.htm">2015 Meetings</a></li>
+              <li><a href="/2014/index.htm">2014 Meetings</a></li>
+              <li><a href="/2013/index.htm">2013 Meetings</a></li>
+              <li><a href="/2012/index.htm">2012 Meetings</a></li>
+              <li><a href="/2011/index.htm">2011 Meetings</a></li>
+              <li><a href="/2010/index.htm">2010 Meetings</a></li>
+              <li><a href="/2009/index.htm">2009 Meetings</a></li>
+              <li><a href="/2008/index.htm">2008 Meetings</a></li>
+              <li><a href="/2007/index.htm">2007 Meetings</a></li>
+              <li><a href="/2006/index.htm">2006 Meetings</a></li>
+              <li><a href="/2005/index.htm">2005 Meetings</a></li>
+              <li><a href="/2004/index.htm">2004 Meetings</a></li>
+              <li><a href="/2003/index.htm">2003 Meetings</a></li>
+              <li><a href="/2002/index.htm">2002 Meetings</a></li>
+              <li><a href="/2001/index.htm">2001 Meetings</a></li>
+              <li><a href="/2000/index.htm">2000 Meetings</a></li>
+              <li><a href="/1999/index.htm">1999 Meetings</a></li>
+              <li><a href="/1998/index.htm">1998 Meetings</a></li>
+              <li><a href="/1997/index.htm">1997 Meetings</a></li>
+              <li><a href="/1996/index.htm">1996 Meetings</a></li>
+              <li><a href="/1995/index.htm">1995 Meetings</a></li>
+              <li class="line">&nbsp;</li>
+            </ul>
+          </div>
+			<!-- MAIN CONTENT AREA -->
+          <div class="col-sm-8">
+          <div class="midcol"><div id="printReady"><!-- InstanceBeginEditable name="content" -->
+            <p>&nbsp;</p>
+            <p align="right" class="style70 style32 style68 style4"><span class="style78">&nbsp;</span>&nbsp; </p>
+      <p class="style71" style="text-align:center; margin-bottom: 0;"><span style="font-size:15px;"><strong>NOTICE OF MEETING</strong></span></p>
+      <p class="style71" style="text-align:center; margin-top:0;"><span style="font-size:15px;"><strong><span style="font-size:13px;">BOARD OF PARKS AND RECREATION</span></strong></span></p>
+      <p class="style71" style="text-align:center; margin-bottom: 0;"><span style="font-size:15px;"><strong>&nbsp;<span class="style72">-</span><span style="font-size:16px;"> BOARD COMMITTEE MEETING - &nbsp;</span></strong></span></p>
+      <p class="style71" style="text-align:center; margin-top:0;"><span style="font-size:15px;"><strong><span style="font-size:16px;">AGENDA</span></strong></span></p>
+      <center class="style23 style32">
+<table width="">
+			<tr>
+				<td width="231" height="45"><h5 class="standard">Date:</h5></td><td width="727"><h5 align="left" class="standard style81" style="margin-bottom: 0">Monday, November 30, 2026</h5>
+				  </td></tr>
+			<tr><td height="24">
+			  <h5 class="standardtop">Time:</h5>
+			</td><td>
+			  <h5 align="left" class="standardtop">6:30 pm			  </h5>
+			  </td></tr>
+			<tr><td>
+			  <h5 class="standardtop">Place:</h5>
+			</td><td>
+			  <h5 align="left" class="standardtop" style="margin-bottom: 0">Vancouver City Hall <br>
+			    453 West 12th Avenue </h5>
+			  </td></tr>
+</table>
+          <p style="margin-bottom: 0;">&nbsp;</p>
+          <p style="margin-top: 0; margin-bottom: 0;">*******</p>
+          </center>
+        <p class="style54" style="margin-bottom: 0;"><a href="AGENDA_PB20261130.pdf">Printable  Agenda</a> <span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></span></span></span></span><br>
+</p>
+<p align="left" class="style54" style="margin-top:0;margin-bottom:0;"><a href="HIGHLIGHTS-20261130.pdf">Meeting Highlights</a>&nbsp;<span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></span></span></span></p>
+<p align="left" class="style54" style="margin-top:0;margin-bottom:0;">Minutes of this Meeting&nbsp;<span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></span></span></span></p>
+<p align="left" class="style54" style="margin-top:0;"><span class="style54" style="margin-top:0; margin-bottom: 0;"><a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22096">Video clip of Board Committee Meeting</a></span> <span class="style54" style="margin-top: 0; margin-bottom: 0;"> <span class="style54" style="margin-top: 0; margin-bottom: 0;"><img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></span></span></p>
+<p align="left" class="style54" style="margin-bottom: 0;"><br>
+</p>
+<ul class="style7 style32" style="margin-top: 0;">
+          <li class="style27">Learn more:&nbsp; <a href="http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx">http://vancouver.ca/your-government/park-board-meetings-and-decisions.aspx</a> </li>
+          <li class="style27">Send feedback on agenda items::<a href="https://van311.ca/services/park-board-meeting-correspondence">                    Park Board Meeting Correspondence  </a></li>
+          <li class="style27">Request  to speak:&nbsp; <a href="http://vancouver.ca/your-government/speak-at-a-meeting.aspx">http://vancouver.ca/your-government/speak-at-a-meeting.aspx</a> </li>
+          <li class="style27">Watch  online: <span style="font-family:Times New Roman;font-size:15px;"><span class="style32 style68" style="color:#1F497D;"><a href="https://www.youtube.com/channel/UCWG7KeL6H8PCliF9BEYgBsQ/live">https://www.youtube.com/channel/UCWG7KeL6H8PCliF9BEYgBsQ/live</a></span></span>          </li>
+          <li><span class="style27">Contact us: <a href="/cdn-cgi/l/email-protection#542436393131203d3a33271422353a373b212231267a3735"><span class="__cf_email__" data-cfemail="3d4d5f5058584954535a4e7d4b5c535e52484b584f135e5c">[email&#160;protected]</span></a>.</span><em><strong><a href="https://survey.alchemer-ca.com/s3/50607366/Feedback-on-AI-Assisted-Meeting-Transcription"><br>
+          </a></strong></em></li>
+          </ul>
+        <p align="left" class="style54"><strong>ROLL CALL</strong></p>
+<p align="left" class="style54"><strong>ACKNOWLEDGEMENTS</strong></p>
+        <p style="margin-bottom: 0;"><strong>ANNOUNCEMENTS</strong></p>
+        <p class="style54" style="margin-top: 0;"> &nbsp;&nbsp;	-&nbsp;<span style="color:#000000;"><a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22093?mediaStartTime=20261130183506&mediaEndTime=20261130183800&viewMode=3&globalStreamId=4">Video Clip</a></span> <img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></p>
+        <p class="style54" style="margin-bottom: 0;"><strong>COMMUNICATIONS</strong></p>
+<p style="margin-top: 0;"><span class="style54 style76" style="margin-top: 0; margin-bottom: 0;"><span style="font-family:verdana;color:rgb(255, 255, 255);">--- </span>- <a href="CORRESPONDENCE-20261130.pdf">Correspondence</a> <span style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></span></p>
+<p class="style54" style="text-align:justify; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><strong>STAFF REPORTS</strong></span></p>
+<p class="style54" style="margin-top: 0; margin-bottom: 0;">1.   <span class="style54" style="margin-top: 0; margin-bottom: 0;"><a href="REPORT-Co-locatedRecreationFacility-ReportBack-20261130.pdf">Co-located Recreation Facility - Report Back</a> (for decision)<span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="margin-top: 0; margin-bottom: 0;"><span style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></span></span></span></span></span></span></p>
+<p class="style54" style="margin-top: 0; margin-bottom: 0;"><span style="font-family:verdana;font-size:18px;color:rgb(255, 255, 255);">---</span>-&nbsp;<span style="color:#000000;"><a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22093?mediaStartTime=20261130183940&mediaEndTime=20261130190047&viewMode=3&globalStreamId=4">Video Clip</a></span> <span style="margin-top: 0; margin-bottom: 0;"><img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></span></p>
+<p class="style54" style="margin-top: 0; margin-bottom: 0;">&nbsp;&nbsp;&nbsp;&nbsp;	&nbsp;<span style="margin-top: 0; margin-bottom: 0;">-&nbsp;<span style="color:#000000;"><a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22093?mediaStartTime=20261130190057&mediaEndTime=20261130192609&viewMode=3&globalStreamId=4">Video Clip: Speakers 1-10</a></span> <img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></span></p>
+<p class="style54 style76" style="margin-top: 0; margin-bottom: 0;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	-&nbsp;<span style="color:#000000;"><a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22093?mediaStartTime=20261130192611&mediaEndTime=20261130194903&viewMode=3&globalStreamId=4">Video Clip: Speakers 11-21</a></span> <img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></p>
+<p class="style54 style76" style="margin-top: 0; margin-bottom: 0;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	-&nbsp;<span style="color:#000000;"><a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22093?mediaStartTime=20261130194904&mediaEndTime=20261130202702&viewMode=3&globalStreamId=4">Video Clip: Speakers 22-27</a></span> <img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></p>
+<p class="style54 style76" style="margin-top: 0; margin-bottom: 0;"><span style="font-family:verdana;color:rgb(255, 255, 255);">---</span>	-&nbsp;<a href="PRESENTATION-Co-locatedRecreationFacility-ReportBack-20261130.pdf">Presentation</a> <span style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></p>
+<p class="style54 style76" style="margin-top: 0;"><span style="font-family:verdana;color:rgb(255, 255, 255);">---	</span>-<a href="DECISION-Co-locatedRecreationFacility-ReportBack-20261130.pdf">&nbsp;Decision</a><span style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></p>
+<p>&nbsp;</p>
+<p style="margin-bottom: 0;">&nbsp;</p>
+<p align="center" class="style54" style="margin-top: 0;"><em style="color: rgb(68, 68, 68); font-family: Verdana, Arial, Helvetica, sans-serif; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial; background-color: rgb(255, 255, 255);"><span style="font-family: Verdana, Arial, Helvetica, sans-serif; margin-top: 0px; margin-bottom: 0px;"><span style="font-family: Verdana, Arial, Helvetica, sans-serif; color: rgb(68, 68, 68); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial; margin-top: 0px; margin-bottom: 0px;"><span style="font-family: Verdana, Arial, Helvetica, sans-serif; color: rgb(68, 68, 68); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial; background-color: rgb(255, 255, 255); margin-top: 0px; margin-bottom: 0px;"><span style="font-family: Verdana, Arial, Helvetica, sans-serif; color: rgb(68, 68, 68); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial; margin-top: 0px; margin-bottom: 0px;"><em style="color: rgb(0, 0, 0); font-family: Verdana, Arial, Helvetica, sans-serif; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;"><span style="margin-top: 0px; margin-bottom: 0px;"><span style="color: rgb(68, 68, 68); font-family: Verdana, Arial, Helvetica, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial; background-color: rgb(255, 255, 255);"><span style="color: rgb(68, 68, 68); text-transform: none; text-indent: 0px; letter-spacing: normal; font-style: normal; font-weight: normal; word-spacing: 0px; float: none; white-space: normal; orphans: 2; widows: 2; background-color: rgb(255, 255, 255); font-variant-ligatures: normal; font-variant-caps: normal; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial; display: inline !important;"><span style="font-family: Verdana, Arial, Helvetica, sans-serif; margin-top: 0px; margin-bottom: 0px;"><span style="font-family: Verdana, Arial, Helvetica, sans-serif; margin-top: 0px; margin-bottom: 0px;"><span style="font-family: Verdana, Arial, Helvetica, sans-serif; color: rgb(68, 68, 68); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial; background-color: rgb(255, 255, 255); margin-top: 0px; margin-bottom: 0px;"><span style="font-family: Verdana, Arial, Helvetica, sans-serif; margin-top: 0px; margin-bottom: 0px;"><em style="color: rgb(68, 68, 68); font-family: Verdana, Arial, Helvetica, sans-serif; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;">&nbsp;</em></span></span></span></span></span></span></span></em></span></span></span></span></em>* * * * *</p>
+        <p align="center" class="style54">A Regular Board meeting will be convened following the  Board Committee meeting.</p>
+        <p align="center" class="style54">* * * * *</p>
+<p style="margin-bottom: 0;">&nbsp;</p>
+<p align="center" class="style7 style32 style76" style="margin-top: 0;"><span class="style71" style="text-align:center;margin-top:0;margin-bottom:0;"><strong>NOTICE OF MEETING<br>
+BOARD OF PARKS AND RECREATION</strong></span></p>
+        <p class="style71 style76" style="text-align:center;"><strong>&nbsp;<span class="style71" style="text-align:center; margin-bottom: 0;"><span style="font-size:15px;"><strong><span class="style72">-</span><span style="font-size:16px;"> REGULAR BOARD  MEETING -</span></strong></span></span><br>
+        </strong><span class="style37">   AGENDA</span> </p>
+            <div align="center">
+  <center class="style23 style32">
+    <p style="margin-bottom: 0;">*******</p>
+  </center>
+</div>
+        <p align="left" class="style54"><strong><em>PLEASE NOTE</em></strong><em>:&nbsp; </em>Regular Board meeting items are  not available for speaker registration. To hear from delegations on a topic, the  Board may refer the item to a future Committee meeting.        </p>
+<p><a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22097">Video Clip of Regular Board Meeting </a><span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:start;margin-top:0;margin-bottom:0;">&nbsp;<img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></span></span> </p>
+<p align="justify" class="style54"><strong>ROLL CALL</strong></p>
+        <p align="justify" class="style54"><strong>ACKNOWLEDGEMENTS</strong></p>
+        <p align="left" class="style54"><strong>APPROVAL OF IN CAMERA</strong> <strong>MEETINGS</strong><br>
+          THAT the Board will go into   meetings, prior to the next Regular Board meeting, which are closed to the public, pursuant to<a href="http://www.bclaws.ca/civix/document/id/complete/statreg/vanch_04#section165.2" title="Vancouver Charter 165.2 - Closed Meetings"> Section 165.2(1)</a> of the <em><a href="http://www.bclaws.ca/civix/document/id/complete/statreg/vanch_00" title="Vancouver Charter">Vancouver Charter</a></em>, to discuss matters  related to paragraphs:</p>
+<p>(c) labour relations or other employee relations;</p>
+<p>(g) litigation or potential litigation affecting the city;</p>
+<p>(j) information that is prohibited, or information that if it were presented in a document would be prohibited, from disclosure under section 21 [disclosure harmful to business
+  interests of a third party] of the Freedom of Information and Protection of Privacy Act;</p>
+<p>(k) negotiations and related discussions respecting the proposed provision of an activity, work or facility that are at their preliminary stages and that, in the view of the Council, could reasonably be expected to harm the interests of the city if they were held in public;</p>
+<p class="style54" style="text-align:justify;"><strong>ADOPTION OF MINUTES -</strong> <a href="../20261102/MINUTES_pb_20261102.pdf">Inaugural Board Meeting &ndash; Monday, November 2, 2026</a> <span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"> <span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></span></span></p>
+<p class="style54" style="text-align:justify; margin-bottom: 0;"><strong><span style="margin-top: 0; margin-bottom: 0;"><span style="margin-top: 0; margin-bottom: 0;"><strong>CHAIR'S REPORT
+          <br>
+</strong></span></span></strong><span class="style54" style="text-align:start;margin-top:0;margin-bottom:0;"><span style="font-family:verdana;font-size:18px;color:rgb(255, 255, 255);">---</span>-&nbsp;<a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22093?mediaStartTime=20261130205354&mediaEndTime=20261130210017&viewMode=3&globalStreamId=4">Video Clip</a>&nbsp;<img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></span></p>
+        <p class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><span style="font-family:verdana;font-size:18px;color:rgb(255, 255, 255);">---</span>-&nbsp;<span style="color:#000000;"><a href="PRESENTATION-ChairsReport-20261130.pdf">Presentation</a></span></span> <span style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span> </span><strong><span style="margin-top: 0; margin-bottom: 0;"><span style="margin-top: 0; margin-bottom: 0;"><strong><br>
+          </strong></span></span></strong><br>
+        </p>
+        <p class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><strong>COMMUNICATIONS</strong><br>
+          <br>
+        </p>
+        <p class="style54" style="margin-top: 0;"><strong>COMMITTEE REPORT - </strong>Board Committee - Monday, November 30, 2026 <br>
+        </p>
+        <p style="margin-bottom: 0;"><strong>STAFF REPORTS</strong></p>
+<p style="margin-top: 0; margin-bottom: 0;">1. <a href="REPORT-ParkBoardMeetingDates-Proposed2027Schedule-20261130.pdf">Park Board Meeting Dates &ndash; 2027 Proposed Schedule</a> (for decision)  <span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></span></span></p>
+<p class="style54" style="margin-top: 0; margin-bottom: 0;"><span style="font-family:verdana;font-size:18px;color:rgb(255, 255, 255);">-</span>&nbsp;&nbsp;	-&nbsp;<a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22093?mediaStartTime=20261130210100&mediaEndTime=20261130210312&viewMode=3&globalStreamId=4">Video Clip</a>&nbsp;<img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></p>
+<p style="margin-top: 0; margin-bottom: 0;"><strong><br>
+</strong></p>
+<p style="margin-top: 0; margin-bottom: 0;">2.	 <a href="REPORT-GeneralManagersReport-20261130.pdf">General Manager's Report</a> (for information) <span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:justify; margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></span></span></span><br>
+        </p>
+        <p class="style54" style="margin-top: 0; margin-bottom: 0;"><span class="style54" style="text-align:start;margin-top:0;margin-bottom:0;"><span style="font-family:verdana;font-size:18px;color:rgb(255, 255, 255);">--</span></span> <span style="text-align:start;margin-top:0;margin-bottom:0;">-&nbsp;<a href="https://csg001-harmony.sliq.net/00317/Harmony/en/PowerBrowser/PowerBrowserV2/20261201/-1/22093?mediaStartTime=20261130210321&mediaEndTime=20261130211317&viewMode=3&globalStreamId=4">Video Clip</a>&nbsp;<img alt="Video Clip of this Item" src="../../2023/20230116/images/icon_video_000_000_000_000MOMDGPM6_001_003.gif" width="12" height="12"></span></p>
+        <p class="style54" style="margin-top: 0;"><span style="text-align:start; margin-top:0; margin-bottom: 0;"><span style="font-family:verdana;font-size:18px;color:rgb(255, 255, 255);">--	</span>-&nbsp;<span style="color:#000000;"><a href="PRESENTATION-GeneralManagersReport-20261130.pdf">Presentation</a></span></span> <span style="text-align:start; margin-top:0; margin-bottom: 0;"><img alt="PDF" src="../../2023/20230116/images/icon_pdf_000_000_000_000_000_000_000.gif" width="12" height="12"></span></p>
+        <p><strong><strong><strong>NOTICE of MEMBERS' MOTIONS</strong></strong></strong></p>
+        <p><strong>OTHER BUSINESS</strong></p>
+        <p style="margin-bottom: 0;"><strong>ENQUIRIES</strong></p>
+<p style="margin-top: 0;"><br>
+</p>
+<p style="margin-bottom: 0;">&nbsp;</p>
+<p align="center" style="margin-top: 0;">* * * * * *</p>
+<p class="style54" style="text-align:center; margin-bottom: 0;"><strong>NEXT MEETING</strong><br>
+  </p>
+<p class="style54" style="text-align:center; margin-top: 0; margin-bottom: 0;">Committee and Regular Board meetings: Monday, December 14, 2026</p>
+<span class="style23 style32 style65 style76"><!-- #BeginLibraryItem "/Library/top_button.lbi" --><ul class="buttonstrip" style="line-height: 0px;"><li style="float: right;"><a href="#top" title="go to top of page"><img src="../../../images/blackuparrow.gif" border="0" alt=""> Top</a></li></ul>
+          <!-- #EndLibraryItem -->
+          </p>
+          </p>
+        </span><!-- InstanceEndEditable -->
+
+		  </div>
+          </div>
+		</div>
+        <!-- RIGHT COLUMN FEATURES AREA -->
+        <!--<div class="col-sm-2">-->
+        <div class="rightcol">
+        <!--
+		<form name="seek" method="get" action="http://former.vancouver.ca:8765/query.html" class="searchForm">
+			  <input type="hidden" value="all" name="col">
+			  <input type="hidden" value="url:/parks/board/" name="qp">
+			  <input id="qt" maxlength="50" name="qt" type="text" class="txt" title="Enter keywords" value="Search" style="width: 95px;height: 18px;">
+			  <input class="button" type="submit" value="Submit">
+		</form>
+		//-->
+		<a class="searchButton btn-primary" href="/search.htm" aria-label="Go to search the Vancouver Board of Parks and Recreation" title="Go to search the Vancouver Board of Parks and Recreation" target="_blank">Go to search</a>
+		<!-- InstanceBeginEditable name="features" --><img src="/images/watermark_bluegradient.jpg" alt="" width="180" height="500"><!-- InstanceEndEditable -->
+		</div>
+	  </div>
+	</div>
+	</div>
+  </div>
+</div>
+	  <!--</div>-->
+  <!-- FOOTER -->
+<div class="row">
+  <div id="footerContainer">
+    <div class="footer">
+      <div class="footer-copyright">
+        <p style="margin-bottom: 0">&copy; <span class="copyRightFooterYear">2015</span> City of Vancouver</p>
+      </div>
+      <div class="footer-links">
+		<p><a title="Privacy policy " href="//vancouver.ca/your-government/privacy-policy.aspx">Privacy policy</a></p>&nbsp;
+		<p><a title="Freedom of Information" href="//vancouver.ca/your-government/freedom-of-information.aspx">Freedom of information</a></p>&nbsp; 
+		<p style="margin-bottom: 0"><a title="Feedback / Contact Us" href="//vancouver.ca/your-government/contact-the-city-of-vancouver.aspx">Feedback / Contact us</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript">if (checkAnnc) checkAnnc();</script>
+<script>
+$(document).ready(function(){
+
+  $('#menu-icon1').on('click', function(){
+	$('.navbar-toggler').toggleClass('collapsed');
+    $('.navbar-collapse').toggleClass('show');
+	$('.navbar-toggler').attr('aria-expanded', function (i, attr) {
+    return attr == 'true' ? 'false' : 'true'
+	})
+    return false;
+  });
+});
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63bc6913a6f3cf6',t:'MTc5NjIyOTY1MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63bc6913a6f3cf6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<!-- InstanceEnd --></html>

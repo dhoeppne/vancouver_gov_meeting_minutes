@@ -1,0 +1,13 @@
+{
+ "counters": {
+  "new_meetings": 2,
+  "new_minutes": 0
+ },
+ "manifest": "{\n  \"body\": \"translink_mayors_council\",\n  \"schema_version\": 1,\n  \"backfill_complete\": true,\n  \"probed_empty\": {},\n  \"meetings\": {\n    \"2026-11-19_public\": {\n      \"date\": \"2026-11-19\",\n      \"type\": \"public\",\n      \"type_label\": \"Mayors' Council (Inaugural)\",\n      \"status\": \"agenda_only\",\n      \"source_url\": \"https://www.translink.ca/about-us/about-translink/mayors-council-on-regional-transportation\",\n      \"agenda\": {\n        \"url\": \"https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/council-minutes-and-reports/2026/november/mayors_council_inaugural_public_meeting_agenda_nov_19_2026.pdf\",\n        \"pdf\": \"meetings/2026-11-19_public/agenda.pdf\",\n        \"txt\": \"meetings/2026-11-19_public/agenda.txt\"\n      },\n      \"minutes\": {\n        \"url\": null,\n        \"published\": false\n      },\n      \"attachments\": [],\n      \"bylaws\": [],\n      \"first_seen\": \"2026-12-02\",\n      \"last_checked\": \"2026-12-02\"\n    },\n    \"2026-09-24_public\": {\n      \"date\": \"2026-09-24\",\n      \"type\": \"public\",\n      \"type_label\": \"Mayors' Council\",\n      \"status\": \"stale\",\n      \"source_url\": \"https://www.translink.ca/about-us/about-translink/mayors-council-on-regional-transportation\",\n      \"agenda\": {\n        \"url\": \"https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/council-minutes-and-reports/2026/september/mayors_council_agenda_sept_24_2026.pdf\",\n        \"pdf\": \"meetings/2026-09-24_public/agenda.pdf\",\n        \"txt\": \"meetings/2026-09-24_public/agenda.txt\"\n      },\n      \"minutes\": {\n        \"url\": null,\n        \"published\": false\n      },\n      \"attachments\": [],\n      \"bylaws\": [],\n      \"first_seen\": \"2026-12-02\",\n      \"last_checked\": \"2026-12-02\"\n    }\n  }\n}\n",
+ "files": {
+  "translink_mayors_council/meetings/2026-09-24_public/agenda.pdf": "18ec7f187aaa8fb861f5cba2319c5c0a4f6bc4b3797e4b727effda7a23346fd5",
+  "translink_mayors_council/meetings/2026-09-24_public/agenda.txt": "df8443e22dc748919704d5d084ec413993504ce49a391c62e910def31b5f7979",
+  "translink_mayors_council/meetings/2026-11-19_public/agenda.pdf": "607c94989c07a0c14fd78c87d567f10f3e60f7332f2608b2bd098d0ea33852b5",
+  "translink_mayors_council/meetings/2026-11-19_public/agenda.txt": "9bd9b3c9ef7c40377811470610fb76c59c35e73185f0581a46682a4c3ef88334"
+ }
+}

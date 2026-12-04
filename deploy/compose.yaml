@@ -1,0 +1,85 @@
+# Vancouver meeting scraper (Rust), as an Arcane project.
+#
+# One long-running service. It scrapes once a day at SCRAPE_AT, local time in
+# SCRAPE_TZ, each run in a fresh child process, and stays idle in between.
+#   Run now:     docker compose run --rm scraper --once
+#   Dry run:     docker compose run --rm scraper --once --dry-run
+#   Last run:    cat "$SCRAPER_STATE_DIR/last_run.json"
+#
+# Every setting lives in the project .env (see .env.example). The defaults
+# below only keep the file valid before the .env exists; they are not the
+# values to run with.
+services:
+  scraper:
+    image: ${SCRAPER_IMAGE:-vancouver-scrape:local}
+    pull_policy: never
+    command: ["--schedule"]
+    # The archive is written as this user, so files keep today's owner.
+    user: "${SCRAPER_UID:-1000}:${SCRAPER_GID:-1000}"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 2g
+    environment:
+      VANCOUVER_DATA_DIR: ${VANCOUVER_DATA_DIR}
+      VANCOUVER_LOG_DIR: ${VANCOUVER_LOG_DIR}
+      VANCOUVER_STATUS_FILE: /state/last_run.json
+      VANCOUVER_LOCK_FILE: /state/scrape.lock
+      SCRAPE_AT: ${SCRAPE_AT}
+      SCRAPE_TZ: ${SCRAPE_TZ}
+      # The zone rules: the host's tz database, mounted below. Without it
+      # the scheduler falls back to the copy built into the binary.
+      TZDIR: /usr/share/zoneinfo
+      SCRAPE_CATCH_UP: ${SCRAPE_CATCH_UP}
+      SCRAPE_TIMEOUT_HOURS: ${SCRAPE_TIMEOUT_HOURS}
+      HEALTH_MAX_AGE_HOURS: ${HEALTH_MAX_AGE_HOURS}
+      VANCOUVER_BACKFILL_START: ${VANCOUVER_BACKFILL_START}
+      VANCOUVER_LOOKBACK_DAYS: ${VANCOUVER_LOOKBACK_DAYS}
+      VANCOUVER_LOOKAHEAD_DAYS: ${VANCOUVER_LOOKAHEAD_DAYS}
+      VANCOUVER_STALE_AFTER_DAYS: ${VANCOUVER_STALE_AFTER_DAYS}
+      VANCOUVER_GIVE_UP_AFTER_DAYS: ${VANCOUVER_GIVE_UP_AFTER_DAYS}
+      VANCOUVER_EMPTY_PROBE_FINAL_DAYS: ${VANCOUVER_EMPTY_PROBE_FINAL_DAYS}
+      VANCOUVER_MAX_BYLAW_ATTEMPTS: ${VANCOUVER_MAX_BYLAW_ATTEMPTS}
+      VANCOUVER_MAX_DOWNLOAD_MB: ${VANCOUVER_MAX_DOWNLOAD_MB}
+      VANCOUVER_PLACES_MAX_LOOKUPS: ${VANCOUVER_PLACES_MAX_LOOKUPS}
+      VANCOUVER_PLACES_MAX_SECONDS: ${VANCOUVER_PLACES_MAX_SECONDS}
+      VANCOUVER_PLACES_MAX_FAILURES: ${VANCOUVER_PLACES_MAX_FAILURES}
+      VANCOUVER_PLACES_MISS_TTL_DAYS: ${VANCOUVER_PLACES_MISS_TTL_DAYS}
+    volumes:
+      # The archive and the logs, at the same path as on the host. A
+      # missing host path fails the start instead of filling local disk.
+      - type: bind
+        source: ${VANCOUVER_DATA_DIR}
+        target: ${VANCOUVER_DATA_DIR}
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${VANCOUVER_LOG_DIR}
+        target: ${VANCOUVER_LOG_DIR}
+        bind:
+          create_host_path: false
+      # last_run.json, scheduler.json and the run lock.
+      - type: bind
+        source: ${SCRAPER_STATE_DIR}
+        target: /state
+        bind:
+          create_host_path: false
+      # The host's tz database, so the schedule follows its tzdata updates.
+      - type: bind
+        source: ${HOST_ZONEINFO_DIR:-/usr/share/zoneinfo}
+        target: /usr/share/zoneinfo
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/vancouver-scrape", "--healthcheck"]
+      interval: 5m
+      timeout: 10s
+      start_period: 1m
+      retries: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

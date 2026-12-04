@@ -1,0 +1,133 @@
+# Shadow run of the Rust scraper, as a second Arcane project.
+#
+# The scraper writes a private copy of the archive (VANCOUVER_DATA_DIR,
+# seeded once from the live archive) at the same time as the Python
+# scraper writes the live one. Each day at REPORT_AT, local time in REPORT_TZ,
+# `report` diffs the live archive (read-only) against the copy, into REPORT_DIR.
+# The scraper service is the one of ../compose.yaml; keep the two equal.
+services:
+  scraper:
+    image: ${SCRAPER_IMAGE:-vancouver-scrape:local}
+    pull_policy: never
+    command: ["--schedule"]
+    user: "${SCRAPER_UID:-1000}:${SCRAPER_GID:-1000}"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 2g
+    environment:
+      VANCOUVER_DATA_DIR: ${VANCOUVER_DATA_DIR}
+      VANCOUVER_LOG_DIR: ${VANCOUVER_LOG_DIR}
+      VANCOUVER_STATUS_FILE: /state/last_run.json
+      VANCOUVER_LOCK_FILE: /state/scrape.lock
+      SCRAPE_AT: ${SCRAPE_AT}
+      SCRAPE_TZ: ${SCRAPE_TZ}
+      # The zone rules: the host's tz database, mounted below. Without it
+      # the scheduler falls back to the copy built into the binary.
+      TZDIR: /usr/share/zoneinfo
+      SCRAPE_CATCH_UP: ${SCRAPE_CATCH_UP}
+      SCRAPE_TIMEOUT_HOURS: ${SCRAPE_TIMEOUT_HOURS}
+      HEALTH_MAX_AGE_HOURS: ${HEALTH_MAX_AGE_HOURS}
+      VANCOUVER_BACKFILL_START: ${VANCOUVER_BACKFILL_START}
+      VANCOUVER_LOOKBACK_DAYS: ${VANCOUVER_LOOKBACK_DAYS}
+      VANCOUVER_LOOKAHEAD_DAYS: ${VANCOUVER_LOOKAHEAD_DAYS}
+      VANCOUVER_STALE_AFTER_DAYS: ${VANCOUVER_STALE_AFTER_DAYS}
+      VANCOUVER_GIVE_UP_AFTER_DAYS: ${VANCOUVER_GIVE_UP_AFTER_DAYS}
+      VANCOUVER_EMPTY_PROBE_FINAL_DAYS: ${VANCOUVER_EMPTY_PROBE_FINAL_DAYS}
+      VANCOUVER_MAX_BYLAW_ATTEMPTS: ${VANCOUVER_MAX_BYLAW_ATTEMPTS}
+      VANCOUVER_MAX_DOWNLOAD_MB: ${VANCOUVER_MAX_DOWNLOAD_MB}
+      VANCOUVER_PLACES_MAX_LOOKUPS: ${VANCOUVER_PLACES_MAX_LOOKUPS}
+      VANCOUVER_PLACES_MAX_SECONDS: ${VANCOUVER_PLACES_MAX_SECONDS}
+      VANCOUVER_PLACES_MAX_FAILURES: ${VANCOUVER_PLACES_MAX_FAILURES}
+      VANCOUVER_PLACES_MISS_TTL_DAYS: ${VANCOUVER_PLACES_MISS_TTL_DAYS}
+    volumes:
+      - type: bind
+        source: ${VANCOUVER_DATA_DIR}
+        target: ${VANCOUVER_DATA_DIR}
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${VANCOUVER_LOG_DIR}
+        target: ${VANCOUVER_LOG_DIR}
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${SCRAPER_STATE_DIR}
+        target: /state
+        bind:
+          create_host_path: false
+      # The host's tz database, so the schedule follows its tzdata updates.
+      - type: bind
+        source: ${HOST_ZONEINFO_DIR:-/usr/share/zoneinfo}
+        target: /usr/share/zoneinfo
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/vancouver-scrape", "--healthcheck"]
+      interval: 5m
+      timeout: 10s
+      start_period: 1m
+      retries: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  report:
+    image: python:3.14.4-slim-trixie@sha256:2ca02f32b4d9d893863367ce07ec1972819f476dd38d8612f2a9cb6a41cbb727
+    command: ["python", "/parity/shadow_report.py", "/live", "/shadow", "/reports"]
+    user: "${SCRAPER_UID:-1000}:${SCRAPER_GID:-1000}"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 1g
+    environment:
+      REPORT_AT: ${REPORT_AT}
+      REPORT_TZ: ${REPORT_TZ}
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - type: bind
+        source: ${LIVE_DATA_DIR}
+        target: /live
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${VANCOUVER_DATA_DIR}
+        target: /shadow
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${REPORT_DIR}
+        target: /reports
+        bind:
+          create_host_path: false
+      # rust/parity of a checkout of this repository.
+      - type: bind
+        source: ${PARITY_SCRIPTS_DIR}
+        target: /parity
+        read_only: true
+        bind:
+          create_host_path: false
+      # The host's tz database, for REPORT_TZ, as for the scraper.
+      - type: bind
+        source: ${HOST_ZONEINFO_DIR:-/usr/share/zoneinfo}
+        target: /usr/share/zoneinfo
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "/parity/shadow_report.py", "/live", "/shadow", "/reports", "--healthcheck"]
+      interval: 15m
+      timeout: 10s
+      start_period: 1m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
