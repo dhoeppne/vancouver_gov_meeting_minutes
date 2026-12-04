@@ -83,32 +83,62 @@ Put that tag in `SCRAPER_IMAGE`. There are no secrets to generate.
 
 The shadow scrapes a private copy at the same time as the live Python run.
 `report` diffs the two each day at `REPORT_AT`, local time in `REPORT_TZ`.
+The image and `rust/parity` come from the same clone, at the same commit.
 
-1. Seed the copy right after a live run (after 02:40 Vancouver time):
+| What | Path on Hyperion |
+|---|---|
+| Project (compose.yaml, .env) | `/home/david/projects/vancouver-scrape-shadow/` |
+| Archive copy | `/mnt/hyperion_share_fast/vancouver_meeting_reports_shadow` |
+| State, logs, reports | `/srv/agents/state/vancouver-scrape-shadow/{state,logs,reports}` |
+| Parity scripts | `/home/david/src/vancouver_gov_meeting_minutes/rust/parity` |
+
+1. Seed the copy between two live runs. Check first that no live run is going:
 
    ```bash
-   mkdir -p /home/david/scraper-shadow/{archive,logs,state,reports}
+   systemctl --user is-active vancouver-scrape.service    # expect inactive
+   S=/srv/agents/state/vancouver-scrape-shadow
+   mkdir -p $S/state $S/logs $S/reports /mnt/hyperion_share_fast/vancouver_meeting_reports_shadow
    rsync -a --exclude=/briefs/ --exclude='/_backup-*' --exclude='/*/reports/' \
-       /mnt/hyperion_share_fast/vancouver_meeting_reports/ /home/david/scraper-shadow/archive/
+       /mnt/hyperion_share_fast/vancouver_meeting_reports/ \
+       /mnt/hyperion_share_fast/vancouver_meeting_reports_shadow/
    ```
 
-2. In Arcane: Create Project `vancouver-scrape-shadow`, paste
-   `shadow/compose.yaml`, fill `.env` from `shadow/.env.example`:
+   The excluded paths belong to the agents, and the report ignores them.
+   rsync 3.5 fails with "Stale file handle" when the share's root is stale.
+   Then run the same rsync in a container, with the two dirs bind-mounted.
+
+2. Create the project folder. Copy `shadow/compose.yaml` into it, and
+   `shadow/.env.example` as `.env`. Set these keys in `.env`:
 
    | Key | Value on Hyperion |
    |---|---|
    | `SCRAPER_IMAGE` | the tag from step 1 |
-   | `VANCOUVER_DATA_DIR` | `/home/david/scraper-shadow/archive` |
-   | `VANCOUVER_LOG_DIR` | `/home/david/scraper-shadow/logs` |
-   | `SCRAPER_STATE_DIR` | `/home/david/scraper-shadow/state` |
+   | `VANCOUVER_DATA_DIR` | `/mnt/hyperion_share_fast/vancouver_meeting_reports_shadow` |
+   | `VANCOUVER_LOG_DIR` | `/srv/agents/state/vancouver-scrape-shadow/logs` |
+   | `SCRAPER_STATE_DIR` | `/srv/agents/state/vancouver-scrape-shadow/state` |
    | `LIVE_DATA_DIR` | `/mnt/hyperion_share_fast/vancouver_meeting_reports` |
-   | `REPORT_DIR` | `/home/david/scraper-shadow/reports` |
+   | `REPORT_DIR` | `/srv/agents/state/vancouver-scrape-shadow/reports` |
    | `PARITY_SCRIPTS_DIR` | `/home/david/src/vancouver_gov_meeting_minutes/rust/parity` |
 
-3. Deploy. Both services turn healthy within a minute.
-4. Each morning read `/home/david/scraper-shadow/reports/<date>.txt`. A clean
-   day ends with `0 difference(s)`. A file only one side fetched is a site
-   that changed between the two requests; it should be gone the next day.
+3. Start it from the project folder:
+
+   ```bash
+   cd /home/david/projects/vancouver-scrape-shadow
+   docker compose -p vancouver-scrape-shadow up -d
+   ```
+
+   Arcane scans `/home/david/projects` and lists the folder as a project.
+   Both services turn healthy within a minute.
+   The scraper logs `next scrape at`, and `report` logs `next shadow report at`.
+
+4. Each morning read `reports/<date>.txt`. A clean day ends with
+   `0 difference(s)`. `latest.json` names the last report.
+   A file only one side fetched is a site that changed between the two
+   requests. It should be gone the next day.
+
+To stop the shadow, run `docker compose -p vancouver-scrape-shadow down` in
+the project folder. Then remove the project folder, the archive copy and
+`/srv/agents/state/vancouver-scrape-shadow`.
 
 ## 3. Cutover
 
