@@ -11,16 +11,17 @@ use std::process::ExitCode;
 use std::time::{Duration as StdDuration, Instant};
 
 use anyhow::{anyhow, Result};
-use chrono::{DateTime, NaiveDate, Utc};
+use chrono::{NaiveDate, Utc};
 use clap::Parser;
 use serde_json::{json, Value};
 
 use vancouver_scrape::config::Config;
 use vancouver_scrape::http::Fetcher;
 use vancouver_scrape::places::LocalAreas;
+use vancouver_scrape::runstate::{self, read_json, write_json};
 use vancouver_scrape::schedule::{Schedule, DEFAULT_AT, DEFAULT_TZ};
 use vancouver_scrape::scrape::{self, Ctx, BODIES, DEFAULT_DATA_DIR};
-use vancouver_scrape::{error, info, pyfmt, warning};
+use vancouver_scrape::{error, info, warning};
 
 /// Nightly scraper for Vancouver civic meeting documents.
 #[derive(Parser, Debug, Clone)]
@@ -117,18 +118,10 @@ fn status_path() -> Option<PathBuf> {
     env_nonempty("VANCOUVER_STATUS_FILE").map(PathBuf::from)
 }
 
-fn write_json(path: &Path, v: &Value) {
-    if let Some(dir) = path.parent() {
-        let _ = std::fs::create_dir_all(dir);
-    }
-    let tmp = path.with_extension("tmp");
-    if std::fs::write(&tmp, pyfmt::dumps(v, 2, false) + "\n").is_ok() {
-        let _ = std::fs::rename(&tmp, path);
-    }
-}
-
-fn read_json(path: &Path) -> Option<Value> {
-    serde_json::from_str(&std::fs::read_to_string(path).ok()?).ok()
+fn lock_path() -> PathBuf {
+    env_nonempty("VANCOUVER_LOCK_FILE")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| std::env::temp_dir().join("vancouver_scrape.lock"))
 }
 
 /// One scrape, as scrape.py's main() does it. Returns the exit code.
@@ -154,9 +147,7 @@ fn run_once(args: &Args) -> u8 {
         }
     };
 
-    let lock_path = env_nonempty("VANCOUVER_LOCK_FILE")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| std::env::temp_dir().join("vancouver_scrape.lock"));
+    let lock_path = lock_path();
     let lock = match std::fs::File::create(&lock_path) {
         Ok(f) => f,
         Err(e) => {
@@ -305,16 +296,20 @@ fn schedule(args: &Args) -> Result<()> {
         anyhow!("--schedule needs VANCOUVER_STATUS_FILE, so the healthcheck and catch-up can read the last run")
     })?;
     let beat = state.with_file_name("scheduler.json");
+    let lock = lock_path();
     let started = Utc::now();
     let at_s = sched.at_hhmm();
     let tz_s = sched.tz_name();
     write_json(&beat, &json!({"started_at": started.to_rfc3339(), "scrape_at": at_s, "scrape_tz": tz_s}));
     // Like the systemd timer's Persistent=true: a missed slot runs at start.
-    let last_start = read_json(&state)
-        .and_then(|v| v["started_at"].as_str().and_then(|s| DateTime::parse_from_rfc3339(s).ok()))
-        .map(|d| d.with_timezone(&Utc));
+    // A run killed mid-scrape (no process holds its lock) does not count.
+    let last = runstate::recover(&state, &lock, started);
+    if let runstate::LastRun::Interrupted(t) = &last {
+        let when = t.map(|t| sched.show(t)).unwrap_or_else(|| "?".into());
+        warning!("scheduler: the run started at {when} did not finish; its slot is not done");
+    }
     let catch_up = env_nonempty("SCRAPE_CATCH_UP").map(|v| v != "false" && v != "0").unwrap_or(true);
-    let mut missed = if catch_up { sched.missed_slot(last_start, started) } else { None };
+    let mut missed = if catch_up { last.missed_slot(&sched, started) } else { None };
     loop {
         if let Some(slot) = missed.take() {
             info!("scheduler: the {} run was missed; running now", sched.show(slot));
@@ -340,33 +335,24 @@ fn schedule(args: &Args) -> Result<()> {
             Ok(code) => info!("scheduler: scrape exited with {code}"),
             Err(e) => error!("scheduler: cannot start the scrape: {e:?}"),
         }
+        // A child killed by the timeout or a signal leaves "running" behind.
+        if let runstate::LastRun::Interrupted(_) = runstate::recover(&state, &lock, Utc::now()) {
+            warning!("scheduler: the scrape stopped before it finished; recorded it as interrupted");
+        }
     }
 }
 
 /// Healthy: the last run exited 0 and started within HEALTH_MAX_AGE_HOURS
-/// (default 26); before any run, the scheduler is younger than that.
+/// (default 26); before any run, the scheduler is younger than that. An
+/// interrupted run is unhealthy until a run finishes. See runstate::health.
 fn healthcheck() -> Result<(), String> {
-    let max_age = chrono::Duration::seconds((hours_var("HEALTH_MAX_AGE_HOURS", 26.0) * 3600.0) as i64);
-    let now = Utc::now();
-    let path = status_path().ok_or("VANCOUVER_STATUS_FILE is not set")?;
-    let ts = |v: &Value, k: &str| v[k].as_str().and_then(|s| DateTime::parse_from_rfc3339(s).ok()).map(|d| d.with_timezone(&Utc));
-    let Some(status) = read_json(&path) else {
-        let beat = read_json(&path.with_file_name("scheduler.json")).ok_or("no run and no scheduler heartbeat yet")?;
-        let up = ts(&beat, "started_at").ok_or("bad scheduler heartbeat")?;
-        return if now - up < max_age { Ok(()) } else { Err("no scrape has run since the scheduler started".into()) };
+    let lim = runstate::Limits {
+        max_age: chrono::Duration::seconds((hours_var("HEALTH_MAX_AGE_HOURS", 26.0) * 3600.0) as i64),
+        run_limit: chrono::Duration::seconds((hours_var("SCRAPE_TIMEOUT_HOURS", 1.0) * 3600.0) as i64 + 600),
     };
-    let started = ts(&status, "started_at").ok_or("bad status file")?;
-    if status["state"] == "running" {
-        let limit = chrono::Duration::seconds((hours_var("SCRAPE_TIMEOUT_HOURS", 1.0) * 3600.0) as i64 + 600);
-        return if now - started < limit { Ok(()) } else { Err(format!("a run started at {started} is still running")) };
-    }
-    if status["exit_code"] != json!(0) {
-        return Err(format!("the last run failed: {}", status["summary"].as_str().unwrap_or("?")));
-    }
-    if now - started > max_age {
-        return Err(format!("the last run started at {started}, too long ago"));
-    }
-    Ok(())
+    let path = status_path().ok_or("VANCOUVER_STATUS_FILE is not set")?;
+    let beat = read_json(&path.with_file_name("scheduler.json"));
+    runstate::health(read_json(&path).as_ref(), beat.as_ref(), Utc::now(), lim)
 }
 
 fn main() -> ExitCode {

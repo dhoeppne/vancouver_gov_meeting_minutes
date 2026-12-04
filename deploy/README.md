@@ -24,13 +24,19 @@ It writes the same archive, byte for byte; `rust/parity/` holds the proof.
   image. `scheduler.json` in the state dir shows the next run, UTC and local.
 - A slot missed while the container was down runs at start-up
   (`SCRAPE_CATCH_UP`), like the timer's `Persistent=true`.
+- A run killed mid-scrape leaves `"state": "running"` behind. At start-up the
+  scheduler checks the run lock. When no process holds it, the run is dead.
+- The scheduler then records it as `"interrupted"`. An interrupted run does not
+  count for its slot, so catch-up runs that slot again.
 - A run is killed after `SCRAPE_TIMEOUT_HOURS`, like `TimeoutStartSec=3600`.
+  The scheduler records it as `"interrupted"` too.
 - Each run writes `last_run.json` in `SCRAPER_STATE_DIR`: start, end, exit
   code, the result per body and the summary line.
   A dry run does not write it, so it never counts as a run.
-- The healthcheck fails when the last run exited non-zero, or started more
-  than `HEALTH_MAX_AGE_HOURS` ago. Before the first run it passes for that
-  long after start-up. A run still in progress counts as healthy.
+- The healthcheck fails when the last run exited non-zero, was interrupted,
+  or started more than `HEALTH_MAX_AGE_HOURS` ago. Before the first run it
+  passes for that long after start-up.
+- A run in progress counts as healthy for `SCRAPE_TIMEOUT_HOURS` plus 10 minutes.
 - A run lock in the state dir stops a manual run from overlapping the
   scheduled one; the second run logs "in progress" and exits 0.
 - The container runs as `SCRAPER_UID:SCRAPER_GID` (1000:1000), so files keep
