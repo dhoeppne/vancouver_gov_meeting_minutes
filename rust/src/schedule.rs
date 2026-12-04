@@ -9,17 +9,105 @@
 //! - A time that happens twice (fall back, 01:30 on a day that repeats the
 //!   01:00 hour) runs once, at its first occurrence.
 //!
-//! The tz database is compiled in by chrono-tz. The runtime image is
-//! distroless and has no /usr/share/zoneinfo.
+//! The zone rules come from the zoneinfo directory in `TZDIR`, which compose
+//! mounts read-only from the host. Without it, or when it lacks the zone,
+//! they come from the copy of the tz database compiled into the binary.
+//! The bundled copy is frozen at build time; the host's follows its updates.
+
+use std::path::{Path, PathBuf};
 
 use anyhow::{anyhow, Context, Result};
 use chrono::{DateTime, TimeZone as _, Utc};
 use jiff::civil::{Date, Time};
-use jiff::tz::TimeZone;
+use jiff::tz::{TimeZone, TimeZoneDatabase};
 use jiff::Timestamp;
 
 pub const DEFAULT_AT: &str = "02:30";
 pub const DEFAULT_TZ: &str = "America/Vancouver";
+
+/// Where the zone rules come from.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum TzSource {
+    /// A zoneinfo directory, normally the host's, from `TZDIR`.
+    System { dir: PathBuf, version: String },
+    /// The tz database compiled into the binary (jiff-tzdb).
+    Bundled { version: String },
+}
+
+/// A tz database, with where it came from and why.
+#[derive(Debug, Clone)]
+pub struct Tzdb {
+    db: TimeZoneDatabase,
+    source: TzSource,
+    /// Why a system directory was not used, or what is odd about it.
+    note: Option<String>,
+}
+
+/// The release of the tz database in a zoneinfo directory: the first line of
+/// `tzdata.zi` (`# version 2026f`), else `+VERSION`, else "unknown".
+fn zoneinfo_version(dir: &Path) -> String {
+    let zi = std::fs::read_to_string(dir.join("tzdata.zi")).ok();
+    let from_zi = zi.as_deref().and_then(|t| t.lines().next()).and_then(|l| l.strip_prefix("# version ")).map(str::trim);
+    let from_file = || std::fs::read_to_string(dir.join("+VERSION")).ok().map(|v| v.trim().to_string());
+    from_zi.map(str::to_string).or_else(from_file).filter(|v| !v.is_empty()).unwrap_or_else(|| "unknown".into())
+}
+
+/// `a` is an older tzdata release than `b` (both like `2026f`).
+fn older_release(a: &str, b: &str) -> bool {
+    let well_formed = |v: &str| v.len() >= 5 && v[..4].bytes().all(|c| c.is_ascii_digit());
+    well_formed(a) && well_formed(b) && (a.len(), a) < (b.len(), b)
+}
+
+impl Tzdb {
+    /// The copy compiled into the binary.
+    pub fn bundled() -> Self {
+        Self { db: TimeZoneDatabase::bundled(), source: TzSource::Bundled { version: jiff_tzdb::VERSION.into() }, note: None }
+    }
+
+    /// The zoneinfo directory `dir` when it has the zone `zone`, else the
+    /// bundled copy, with a note saying why.
+    pub fn open(dir: Option<&Path>, zone: &str) -> Self {
+        let Some(dir) = dir else { return Self::bundled() };
+        let fallback = |why: String| Self { note: Some(why), ..Self::bundled() };
+        if !dir.is_dir() {
+            return fallback(format!("TZDIR={} is not a directory", dir.display()));
+        }
+        let db = match TimeZoneDatabase::from_dir(dir) {
+            Ok(db) if !db.is_definitively_empty() => db,
+            Ok(_) => return fallback(format!("TZDIR={} holds no zoneinfo files", dir.display())),
+            Err(e) => return fallback(format!("TZDIR={} cannot be read ({e})", dir.display())),
+        };
+        if let Err(e) = db.get(zone.trim()) {
+            return fallback(format!("TZDIR={} has no usable {zone} ({e})", dir.display()));
+        }
+        let version = zoneinfo_version(dir);
+        let note = older_release(&version, jiff_tzdb::VERSION)
+            .then(|| format!("its tzdata {version} is older than the bundled {}", jiff_tzdb::VERSION));
+        Self { db, source: TzSource::System { dir: dir.to_path_buf(), version }, note }
+    }
+
+    /// `open` with `$TZDIR`, when set and not blank.
+    pub fn from_env(zone: &str) -> Self {
+        let dir = std::env::var_os("TZDIR").filter(|v| !v.to_string_lossy().trim().is_empty()).map(PathBuf::from);
+        Self::open(dir.as_deref(), zone)
+    }
+
+    pub fn source(&self) -> &TzSource {
+        &self.source
+    }
+
+    pub fn note(&self) -> Option<&str> {
+        self.note.as_deref()
+    }
+
+    /// `system /usr/share/zoneinfo (tzdata 2026f)` or `bundled (tzdata 2026f)`.
+    pub fn describe(&self) -> String {
+        match &self.source {
+            TzSource::System { dir, version } => format!("system {} (tzdata {version})", dir.display()),
+            TzSource::Bundled { version } => format!("bundled (tzdata {version})"),
+        }
+    }
+}
 
 #[derive(Debug, Clone)]
 pub struct Schedule {
@@ -37,12 +125,17 @@ fn to_chrono(t: Timestamp) -> DateTime<Utc> {
 }
 
 impl Schedule {
-    /// `at` is `HH:MM` local time; `tz` is an IANA name such as `America/Vancouver`.
+    /// `at` is `HH:MM` local time; `tz` is an IANA name such as
+    /// `America/Vancouver`. The rules come from the bundled tz database.
     pub fn parse(at: &str, tz: &str) -> Result<Self> {
+        Self::parse_in(at, tz, &Tzdb::bundled())
+    }
+
+    /// `parse`, with the zone's rules read from `db`.
+    pub fn parse_in(at: &str, tz: &str, db: &Tzdb) -> Result<Self> {
         let at = Time::strptime("%H:%M", at.trim()).with_context(|| format!("SCRAPE_AT={at:?} is not HH:MM"))?;
         let tz_name = tz.trim().to_string();
-        let tz = TimeZone::get(&tz_name)
-            .map_err(|e| anyhow!("SCRAPE_TZ={tz:?} is not an IANA time zone name ({e})"))?;
+        let tz = db.db.get(&tz_name).map_err(|e| anyhow!("SCRAPE_TZ={tz:?} is not an IANA time zone name ({e})"))?;
         Ok(Self { at, tz, tz_name })
     }
 
@@ -363,6 +456,81 @@ mod tests {
         let early = utc("2026-12-05T08:00:00Z");
         assert_eq!(s.missed_slot(Some(utc("2026-12-04T09:30:05Z")), early), None);
         assert_eq!(s.missed_slot(Some(utc("2026-12-03T09:30:05Z")), early), Some(utc("2026-12-04T09:30:00Z")));
+    }
+
+    /// A zoneinfo directory holding `files`, each `(name, TZif bytes of zone)`.
+    fn zoneinfo(files: &[(&str, &str)], version: Option<&str>) -> tempfile::TempDir {
+        let dir = tempfile::tempdir().unwrap();
+        for (name, zone) in files {
+            let p = dir.path().join(name);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, jiff_tzdb::get(zone).unwrap().1).unwrap();
+        }
+        if let Some(v) = version {
+            std::fs::write(dir.path().join("tzdata.zi"), format!("# version {v}\n# Rule ...\n")).unwrap();
+        }
+        dir
+    }
+
+    #[test]
+    fn prefers_the_system_tz_database() {
+        // A zoneinfo dir whose America/Vancouver holds Tokyo's rules: if the
+        // scheduler reads it, the slot moves to 02:30 JST.
+        let dir = zoneinfo(&[("America/Vancouver", "Asia/Tokyo")], Some("2099a"));
+        let db = Tzdb::open(Some(dir.path()), "America/Vancouver");
+        assert_eq!(db.source(), &TzSource::System { dir: dir.path().to_path_buf(), version: "2099a".into() });
+        assert_eq!(db.note(), None);
+        assert_eq!(db.describe(), format!("system {} (tzdata 2099a)", dir.path().display()));
+        let s = Schedule::parse_in("02:30", "America/Vancouver", &db).unwrap();
+        assert_eq!(s.slot(date(2026, 12, 5)), utc("2026-12-04T17:30:00Z"));
+        // The bundled copy keeps the real rules.
+        assert_eq!(van("02:30").slot(date(2026, 12, 5)), utc("2026-12-05T09:30:00Z"));
+    }
+
+    #[test]
+    fn reads_the_system_version_from_plus_version() {
+        let dir = zoneinfo(&[("America/Vancouver", "America/Vancouver")], None);
+        std::fs::write(dir.path().join("+VERSION"), "2026f\n").unwrap();
+        let db = Tzdb::open(Some(dir.path()), "America/Vancouver");
+        assert!(matches!(db.source(), TzSource::System { version, .. } if version == "2026f"));
+        std::fs::remove_file(dir.path().join("+VERSION")).unwrap();
+        let db = Tzdb::open(Some(dir.path()), "America/Vancouver");
+        assert!(matches!(db.source(), TzSource::System { version, .. } if version == "unknown"));
+    }
+
+    #[test]
+    fn notes_a_system_copy_older_than_the_bundled_one() {
+        let dir = zoneinfo(&[("America/Vancouver", "America/Vancouver")], Some("2025b"));
+        let db = Tzdb::open(Some(dir.path()), "America/Vancouver");
+        assert!(matches!(db.source(), TzSource::System { .. }));
+        assert_eq!(db.note(), Some(format!("its tzdata 2025b is older than the bundled {}", jiff_tzdb::VERSION).as_str()));
+        assert!(older_release("2026e", "2026f") && !older_release("2026f", "2026f") && !older_release("unknown", "2026f"));
+    }
+
+    #[test]
+    fn falls_back_to_the_bundled_tz_database() {
+        let bundled = TzSource::Bundled { version: jiff_tzdb::VERSION.into() };
+        // No TZDIR.
+        let db = Tzdb::open(None, "America/Vancouver");
+        assert_eq!((db.source(), db.note()), (&bundled, None));
+        assert_eq!(db.describe(), format!("bundled (tzdata {})", jiff_tzdb::VERSION));
+        // TZDIR set but not mounted.
+        let gone = Tzdb::open(Some(Path::new("/nonexistent/zoneinfo")), "America/Vancouver");
+        assert_eq!(gone.source(), &bundled);
+        assert_eq!(gone.note(), Some("TZDIR=/nonexistent/zoneinfo is not a directory"));
+        // An empty directory, as Docker leaves when the host path is missing.
+        let empty = tempfile::tempdir().unwrap();
+        let db = Tzdb::open(Some(empty.path()), "America/Vancouver");
+        assert_eq!(db.source(), &bundled);
+        assert!(db.note().unwrap().contains("cannot be read (did not find any TZif files"), "{:?}", db.note());
+        // A directory without the zone asked for.
+        let other = zoneinfo(&[("Europe/London", "Europe/London")], Some("2026f"));
+        let db = Tzdb::open(Some(other.path()), "America/Vancouver");
+        assert_eq!(db.source(), &bundled);
+        assert!(db.note().unwrap().contains("has no usable America/Vancouver"), "{:?}", db.note());
+        // Each fallback schedules by the bundled rules.
+        let s = Schedule::parse_in("02:30", "America/Vancouver", &db).unwrap();
+        assert_eq!(s.slot(date(2026, 12, 5)), utc("2026-12-05T09:30:00Z"));
     }
 
     #[test]

@@ -1920,6 +1920,7 @@ dependencies = [
  "encoding_rs",
  "flate2",
  "jiff",
+ "jiff-tzdb",
  "lopdf",
  "rand 0.9.5",
  "regex",

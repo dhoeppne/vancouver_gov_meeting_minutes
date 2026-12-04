@@ -19,7 +19,7 @@ use vancouver_scrape::config::Config;
 use vancouver_scrape::http::Fetcher;
 use vancouver_scrape::places::LocalAreas;
 use vancouver_scrape::runstate::{self, read_json, write_json};
-use vancouver_scrape::schedule::{Schedule, DEFAULT_AT, DEFAULT_TZ};
+use vancouver_scrape::schedule::{Schedule, Tzdb, DEFAULT_AT, DEFAULT_TZ};
 use vancouver_scrape::scrape::{self, Ctx, BODIES, DEFAULT_DATA_DIR};
 use vancouver_scrape::{error, info, warning};
 
@@ -243,10 +243,13 @@ fn panic_text(p: &Box<dyn std::any::Any + Send>) -> String {
     p.downcast_ref::<String>().cloned().or_else(|| p.downcast_ref::<&str>().map(|s| s.to_string())).unwrap_or_default()
 }
 
-fn schedule_from_env() -> Result<Schedule> {
+/// The schedule, with the zone rules of `$TZDIR` (the host's) when it has
+/// the zone, else the bundled ones.
+fn schedule_from_env() -> Result<(Schedule, Tzdb)> {
     let at = env_nonempty("SCRAPE_AT").unwrap_or(DEFAULT_AT.into());
     let tz = env_nonempty("SCRAPE_TZ").unwrap_or(DEFAULT_TZ.into());
-    Schedule::parse(&at, &tz)
+    let db = Tzdb::from_env(&tz);
+    Ok((Schedule::parse_in(&at, &tz, &db)?, db))
 }
 
 fn hours_var(name: &str, default: f64) -> f64 {
@@ -288,7 +291,11 @@ fn run_child(args: &Args) -> Result<i32> {
 }
 
 fn schedule(args: &Args) -> Result<()> {
-    let sched = schedule_from_env()?;
+    let (sched, tzdb) = schedule_from_env()?;
+    match tzdb.note() {
+        Some(note) => warning!("scheduler: tz database: {}; {note}", tzdb.describe()),
+        None => info!("scheduler: tz database: {}", tzdb.describe()),
+    }
     if env_nonempty("SCRAPE_AT_UTC").is_some() {
         warning!("scheduler: SCRAPE_AT_UTC is no longer read; set SCRAPE_AT and SCRAPE_TZ");
     }
@@ -300,7 +307,8 @@ fn schedule(args: &Args) -> Result<()> {
     let started = Utc::now();
     let at_s = sched.at_hhmm();
     let tz_s = sched.tz_name();
-    write_json(&beat, &json!({"started_at": started.to_rfc3339(), "scrape_at": at_s, "scrape_tz": tz_s}));
+    let tzdb_s = tzdb.describe();
+    write_json(&beat, &json!({"started_at": started.to_rfc3339(), "scrape_at": at_s, "scrape_tz": tz_s, "tzdb": tzdb_s}));
     // Like the systemd timer's Persistent=true: a missed slot runs at start.
     // A run killed mid-scrape (no process holds its lock) does not count.
     let last = runstate::recover(&state, &lock, started);
@@ -322,6 +330,7 @@ fn schedule(args: &Args) -> Result<()> {
                     "started_at": started.to_rfc3339(),
                     "scrape_at": at_s,
                     "scrape_tz": tz_s,
+                    "tzdb": tzdb_s,
                     "next_run": next.to_rfc3339(),
                     "next_run_local": sched.local_rfc3339(next),
                 }),

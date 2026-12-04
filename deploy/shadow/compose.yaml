@@ -23,6 +23,9 @@ services:
       VANCOUVER_LOCK_FILE: /state/scrape.lock
       SCRAPE_AT: ${SCRAPE_AT}
       SCRAPE_TZ: ${SCRAPE_TZ}
+      # The zone rules: the host's tz database, mounted below. Without it
+      # the scheduler falls back to the copy built into the binary.
+      TZDIR: /usr/share/zoneinfo
       SCRAPE_CATCH_UP: ${SCRAPE_CATCH_UP}
       SCRAPE_TIMEOUT_HOURS: ${SCRAPE_TIMEOUT_HOURS}
       HEALTH_MAX_AGE_HOURS: ${HEALTH_MAX_AGE_HOURS}
@@ -52,6 +55,13 @@ services:
       - type: bind
         source: ${SCRAPER_STATE_DIR}
         target: /state
+        bind:
+          create_host_path: false
+      # The host's tz database, so the schedule follows its tzdata updates.
+      - type: bind
+        source: ${HOST_ZONEINFO_DIR:-/usr/share/zoneinfo}
+        target: /usr/share/zoneinfo
+        read_only: true
         bind:
           create_host_path: false
     healthcheck:
@@ -101,6 +111,13 @@ services:
       - type: bind
         source: ${PARITY_SCRIPTS_DIR}
         target: /parity
+        read_only: true
+        bind:
+          create_host_path: false
+      # The host's tz database, for REPORT_TZ, as for the scraper.
+      - type: bind
+        source: ${HOST_ZONEINFO_DIR:-/usr/share/zoneinfo}
+        target: /usr/share/zoneinfo
         read_only: true
         bind:
           create_host_path: false

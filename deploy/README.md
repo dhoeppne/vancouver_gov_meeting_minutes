@@ -19,9 +19,17 @@ It writes the same archive, byte for byte; `rust/parity/` holds the proof.
   `OnCalendar=*-*-* 02:30:00 America/Vancouver`.
 - The slot follows the zone's clock. A time skipped by a spring-forward runs
   once, just after the jump. A time repeated by a fall-back runs once, at its
-  first occurrence. The binary embeds the tz database; the image has none.
-- That database is fixed at build time. After a tzdata change, rebuild the
-  image. `scheduler.json` in the state dir shows the next run, UTC and local.
+  first occurrence.
+- The zone rules come from the host's tz database. Compose mounts
+  `HOST_ZONEINFO_DIR` read-only at `/usr/share/zoneinfo` and sets `TZDIR` to it.
+  A tzdata update on the host then needs no rebuild, as with the timer.
+- Without that mount, or when it lacks the zone, the scheduler uses the copy
+  built into the binary. That copy is fixed at build time.
+- The scheduler logs its choice at start-up, for example
+  `tz database: system /usr/share/zoneinfo (tzdata 2026f)`.
+  It warns when it falls back, or when the host's tzdata is older than its own.
+- `scheduler.json` in the state dir shows the next run, UTC and local, and
+  the tz database in use.
 - A slot missed while the container was down runs at start-up
   (`SCRAPE_CATCH_UP`), like the timer's `Persistent=true`.
 - A run killed mid-scrape leaves `"state": "running"` behind. At start-up the
@@ -44,6 +52,7 @@ It writes the same archive, byte for byte; `rust/parity/` holds the proof.
 - A missing host path fails the start (`create_host_path: false`), so an
   unmounted share never fills the local disk.
 - The container clock is UTC, as on the host today. Logs and `last_run.json` are UTC.
+  The zoneinfo mount does not change that; only the schedule reads it.
 
 Run commands from the Arcane project directory,
 `/home/david/projects/<project>/` on Hyperion.
